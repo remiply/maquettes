@@ -12,6 +12,8 @@ Chaque dossier = un club. ⚠️ Ce dépôt est PUBLIC (et servi en ligne) : auc
 ## Fabriquer la maquette
 **Chaque club a sa propre mise en page.** Deux maquettes ne doivent pas se ressembler : la page reprend l'identité de l'organisation (couleurs, typo, ambiance) et la structure suit l'événement (ex. COHM : calendrier de saison en tête ; Ceven'Trail : courses comparées ; Corrida : tableau des départs du week-end). Le gabarit `gen.py` est une base rapide, pas un moule.
 
+**Un vrai site à plusieurs pages** (règle du 27/11/2026, sur le modèle du site du Challenge du Montcalm) : plus de page unique où le menu ne fait que descendre la page. Une page HTML par rubrique (accueil, les courses ou une page par course quand il y en a plusieurs, infos pratiques et inscriptions, contact…) ; le menu mène d'une page à l'autre et indique la page en cours ; en-tête, pied de page, bandeau maquette et chatbot identiques sur chaque page. Le contrôle visuel porte sur chaque page, ordinateur et mobile. Les maquettes publiées avant cette date restent en une page.
+
 1. Crée le dossier `<slug>/` (ex. `rocamadour`, `chierry`).
 2. **Couleurs** : celles du club (logo, maillots), palette sobre.
 3. **Photos** : uniquement des images de qualité. Photos du club si elles sont nettes, sinon photos HD libres de droits du lieu (Wikimedia Commons, crédits dans le pied de page). Jamais d'image générée par IA, jamais d'enfant reconnaissable (recadrer ou écarter). Cadrage soigné : le sujet visible sur ordinateur ET sur mobile. Fichiers : `hero.jpg` + 2-4 photos de section, compressées, vraies JPEG (certains CDN servent du WebP sous une extension .jpg : convertir avec `sips -s format jpeg`).
@@ -24,7 +26,7 @@ Chaque dossier = un club. ⚠️ Ce dépôt est PUBLIC (et servi en ligne) : auc
    python3 _gabarit/sites/<slug>.py      # ou : python3 _gabarit/gen.py <slug>
    python3 _gabarit/shoot.py <slug>
    ```
-7. **Contrôle visuel obligatoire** : ouvre les captures de `_gabarit/shots/` (ordinateur + mobile). Vérifie : pas de débordement horizontal (`scrollWidth` = largeur), pas d'erreur JS, photos bien cadrées, compte à rebours non masqué par la bulle du chatbot, chatbot qui répond. Corrige et recommence jusqu'à ce que ce soit propre. Le site ne doit jamais avoir l'air « fait par une IA ».
+7. **Contrôle visuel obligatoire** : ouvre les captures de `_gabarit/shots/` (ordinateur + mobile, pour chaque page : adapter `shoot.py` s'il ne capture que l'accueil). Vérifie : pas de débordement horizontal (`scrollWidth` = largeur), pas d'erreur JS, photos bien cadrées, compte à rebours non masqué par la bulle du chatbot, chatbot qui répond. Corrige et recommence jusqu'à ce que ce soit propre. Le site ne doit jamais avoir l'air « fait par une IA ».
 8. Ajoute le club à `index.html` si besoin, puis commit (auteur « Rémi Pauly <contact.eventlyx@gmail.com> ») et push sur main. Attends 1-2 min et vérifie que l'URL publique répond.
 
 ## Le mail de proposition (brouillon seulement, Rémi envoie)
