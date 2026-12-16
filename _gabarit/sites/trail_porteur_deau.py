@@ -1,7 +1,7 @@
-"""Maquette Trail du Porteur d'Eau (Coureurs d'Extrême, Thorigné-Fouillard) : édition du dimanche 6 décembre 2026.
+"""Maquette Trail du Porteur d'Eau (Coureurs d'Extrême, Thorigné-Fouillard) : édition 2027, date à confirmer.
 Mise en page propre : bordeaux et jaune des panneaux de l'affiche du trail (jaune du logo du club) sur fond crème, titres en Bitter.
 La page suit la matinée : quatre départs échelonnés de 8 h 00 à 10 h 00, puis les fiches, le week-end et l'arrivée.
-Elle reste juste après la course : la ligne d'état du haut de page bascule seule, et l'édition 2027 est « à confirmer ».
+Les horaires, tarifs et ravitaillements affichés sont ceux de 2026, donnés comme repère : la date 2027 n'est pas annoncée.
 Photos : hero.jpg, foret.jpg, sentier.jpg (forêt de Rennes, Wikimedia Commons). Si un fichier manque, un fond bordeaux le remplace.
 Usage : python3 _gabarit/sites/trail_porteur_deau.py"""
 import os, sys
@@ -13,7 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'trail-porteur-deau', 'index.html')
 SITE = 'https://www.coureursdextreme.fr/trail-du-porteur-d-eau.php'
 KLIK = 'https://www.klikego.com/inscription/trail-du-porteur-deau-2026/course-a-pied-running/1380671358520-19'
-KLIK25 = 'https://www.klikego.com/event/1380671358520-18'
+# Résultats et photos 2026 : liens donnés par la page du club, relevés le 16 décembre 2026.
+RES26 = KLIK
+PHOTOS26 = 'https://photos.app.goo.gl/ArNYyGBKimiNm6LbA'
 FORM = 'https://www.coureursdextreme.fr/contact.php'
 ADH = 'https://www.coureursdextreme.fr/l-adhesion.php'
 ENTR = 'https://www.coureursdextreme.fr/les-entrainements.php'
@@ -39,33 +41,33 @@ C = [
 chat_css, chat_html, chat_js = block(dict(
     acc='#A61236', acc1='#C8364E', acc2='#601228', ink='#25141A', bg='#F8F1EA', rgb='166,18,54',
     ini='TPE', font="'Fira Sans',system-ui,sans-serif", bottom=24,
-    tz="Une question sur le trail ?", small='Dimanche 6 décembre 2026', title="Trail du Porteur d'Eau",
+    tz="Une question sur le trail ?", small='Édition 2027', title="Trail du Porteur d'Eau",
     ph='Posez votre question…',
-    hello="<p>Bonjour ! 👋 Je suis l'assistant du <strong>Trail du Porteur d'Eau</strong>.</p><p>Les quatre courses, les horaires, le retrait des dossards, les ravitaillements… posez-moi votre question !</p>",
+    hello="<p>Bonjour ! 👋 Je suis l'assistant du <strong>Trail du Porteur d'Eau</strong>.</p><p>Les quatre courses, l'édition 2027, les résultats, les ravitaillements… posez-moi votre question !</p>",
     fallback="Je n'ai pas cette information. Sur le site en ligne, je transmets la question aux bénévoles du club. En attendant, vous pouvez écrire à coureursdextreme@laposte.net.",
-    Q=[["🍂 Les courses", "Quelles sont les courses ?"], ["⏱️ Horaires", "À quelle heure sont les départs ?"], ["🎽 Dossards", "Où retirer mon dossard ?"],
+    Q=[["🍂 Les courses", "Quelles sont les courses ?"], ["⏱️ Horaires", "À quelle heure sont les départs ?"], ["📅 Édition 2027", "Quand a lieu l'édition 2027 ?"], ["🏁 Résultats", "Où sont les résultats 2026 ?"],
        ["💧 Ravitaillements", "Y a-t-il des ravitaillements ?"], ["💶 Tarifs", "Quels sont les tarifs ?"], ["📍 Départ", "Où est le départ ?"]],
     R=[
-        [['2027', 'prochaine', 'an prochain', 'annee prochaine'], "La date de l'édition 2027 n'est pas encore annoncée : elle est à confirmer. Pour l'édition 2026, les inscriptions avaient ouvert le vendredi 2 octobre à 18 h 00 sur Klikego."],
-        [['resultat', 'classement', 'chrono'], "Les résultats sont publiés sur Klikego, à la page de l'édition. Breizh Chrono, partenaire de la course, assure le chronométrage. En 2025, 1 107 coureurs avaient passé la ligne d'arrivée."],
-        [['benevole', 'aider'], "En 2025, 75 bénévoles ont fait tourner la course. Pour proposer votre aide, écrivez au club : coureursdextreme@laposte.net."],
-        [['retrait', 'dossard'], "Retrait des dossards le samedi 5 décembre de 14 h 30 à 19 h 30 chez Decathlon Rennes Betton (Village La Forme), ou le dimanche sur le site de départ à partir de 7 h 00."],
-        [['ravit', 'gobelet', 'boire', 'manger', 'galette', 'vin chaud', 'repas'], "Sur le parcours : 3 ravitaillements pour le 37 km, 2 pour le 27 km, 1 pour le 18 km, aucun pour le 10 km qui se court en autonomie. Il n'y a pas de gobelet aux ravitaillements : apportez le vôtre. À l'arrivée, ravitaillement complet pour tout le monde, avec galette-saucisse et vin chaud offerts à tous les participants."],
-        [['participant', 'arrivant', 'combien de coureurs', 'combien de monde', 'finisher'], "En 2025, 1 107 coureurs ont passé la ligne d'arrivée, encadrés par 75 bénévoles."],
+        [['2027', 'prochaine', 'an prochain', 'annee prochaine'], "Le club annonce une nouvelle édition en 2027. La date est à confirmer. Pour repère, l'édition 2026 a eu lieu le dimanche 6 décembre, et les inscriptions avaient ouvert le vendredi 2 octobre à 18 h 00 sur Klikego."],
+        [['resultat', 'classement', 'chrono'], "Les résultats 2026 sont sur Klikego, en lien dans la page. Breizh Chrono, partenaire de la course, assure le chronométrage. 1 109 coureurs ont passé la ligne d'arrivée le 6 décembre 2026."],
+        [['benevole', 'aider'], "En 2026, 75 bénévoles ont fait tourner la course. Pour proposer votre aide, écrivez au club : coureursdextreme@laposte.net."],
+        [['retrait', 'dossard'], "Les modalités 2027 sont à confirmer. En 2026, les dossards se retiraient la veille, de 14 h 30 à 19 h 30, chez Decathlon Rennes Betton (Village La Forme), ou le matin même sur le site de départ à partir de 7 h 00."],
+        [['ravit', 'gobelet', 'boire', 'manger', 'galette', 'vin chaud', 'repas'], "Comme en 2026, sur le parcours : 3 ravitaillements pour le 37 km, 2 pour le 27 km, 1 pour le 18 km, aucun pour le 10 km qui se court en autonomie. Il n'y a pas de gobelet aux ravitaillements : apportez le vôtre. À l'arrivée, ravitaillement complet pour tout le monde, avec galette-saucisse et vin chaud offerts à tous les participants."],
+        [['participant', 'arrivant', 'combien de coureurs', 'combien de monde', 'finisher'], "En 2026, 1 109 coureurs ont passé la ligne d'arrivée, encadrés par 75 bénévoles."],
         [['duo', 'equipe', 'binome', 'a deux', 'elle et lui', 'elle & lui', 'elle en double'], "Deux formules en duo : « Elle & Lui », le 10 km en équipe mixte de deux coureurs (14 €), et « Elle en double », le 27 km en duo féminin (20 €). Le fonctionnement des duos est précisé dans le règlement, sur la page Klikego de la course."],
-        [['tarif', 'prix', 'cout', 'combien', '€', 'euro'], "10 km en solo : 11 € · 10 km en duo mixte : 14 € · 18 km : 15 € · 27 km : 18 € · 27 km en duo féminin : 20 € · 37 km : 22 €."],
-        [['inscri', 'klikego', 'complet'], "Les inscriptions se faisaient en ligne sur Klikego. Elles sont closes depuis le vendredi 4 décembre à minuit. Elles avaient ouvert le vendredi 2 octobre à 18 h 00."],
+        [['tarif', 'prix', 'cout', 'combien', '€', 'euro'], "Les tarifs 2027 sont à confirmer. Tarifs 2026, pour repère : 10 km en solo : 11 € · 10 km en duo mixte : 14 € · 18 km : 15 € · 27 km : 18 € · 27 km en duo féminin : 20 € · 37 km : 22 €."],
+        [['inscri', 'klikego', 'complet'], "Les inscriptions 2027 ne sont pas encore ouvertes. Pour l'édition 2026, elles se faisaient en ligne sur Klikego, à partir du vendredi 2 octobre à 18 h 00."],
         [['douche', 'vestiaire', 'consigne', 'sac', 'toilette', 'sanitaire'], "À la salle des Blanchets : quelques vestiaires, sanitaires et douches, en nombre réduit, et une consigne pour les sacs."],
-        [['adresse', 'blanchets', 'salle', 'jutauderie', 'parking', 'garer', 'stationn', 'velo', 'covoit', 'venir', 'acces', 'ou est', 'ou se', 'ou a lieu', "c'est ou"], "Le départ est donné à la salle des Blanchets, route de la Jutauderie, 35235 Thorigné-Fouillard. Un stationnement vélo est prévu sur place, et l'organisation encourage le covoiturage et les mobilités douces. Le stationnement des voitures n'est pas détaillé sur la page de la course."],
+        [['adresse', 'blanchets', 'salle', 'jutauderie', 'parking', 'garer', 'stationn', 'velo', 'covoit', 'venir', 'acces', 'ou est', 'ou se', 'ou a lieu', "c'est ou"], "En 2026, le départ était donné à la salle des Blanchets, route de la Jutauderie, 35235 Thorigné-Fouillard. Un stationnement vélo est prévu sur place, et l'organisation encourage le covoiturage et les mobilités douces. Le stationnement des voitures n'est pas détaillé sur la page de la course."],
         [['parcours', 'terrain', 'foret', 'boue', 'gras', 'gliss', 'chaussure', 'trace', 'gpx', 'denivele', 'balis'], "Les parcours sont roulants et entièrement en forêt de Rennes : tracés VTT, allées cavalières et sentiers du GR. En décembre, les sols sont souvent gras et glissants. Les dénivelés et les traces ne sont pas publiés sur la page de la course."],
-        [['quelles courses', 'les courses', 'format', 'distance', 'epreuve'], "Quatre courses le dimanche 6 décembre 2026 : trail long 37 km (8 h 00), trail court 27 km (8 h 30, solo ou duo féminin), trail découverte 18 km (9 h 15) et course nature 10 km (10 h 00, solo ou duo mixte)."],
-        [['37', 'trail long'], "Trail long 37 km : départ à 8 h 00, 3 ravitaillements sur le parcours, 22 €."],
-        [['27', 'trail court'], "Trail court 27 km : départ à 8 h 30, 2 ravitaillements sur le parcours. 18 € en solo, 20 € en duo féminin."],
-        [['18', 'decouverte'], "Trail découverte 18 km : départ à 9 h 15, 1 ravitaillement sur le parcours, 15 €."],
-        [['10 km', '10km', '10 k', 'le 10', 'nature', 'dix km'], "Course nature 10 km : départ à 10 h 00, en autonomie (pas de ravitaillement sur le parcours). 11 € en solo, 14 € en équipe mixte de deux."],
-        [['heure', 'horaire', 'depart', 'quand', 'date', 'programme'], "Dimanche 6 décembre 2026, à la salle des Blanchets : 37 km à 8 h 00, 27 km à 8 h 30, 18 km à 9 h 15 et 10 km à 10 h 00. Retrait des dossards sur place à partir de 7 h 00."],
+        [['quelles courses', 'les courses', 'format', 'distance', 'epreuve'], "Quatre courses, avec les horaires de 2026 pour repère : trail long 37 km (8 h 00), trail court 27 km (8 h 30, solo ou duo féminin), trail découverte 18 km (9 h 15) et course nature 10 km (10 h 00, solo ou duo mixte)."],
+        [['37', 'trail long'], "Trail long 37 km : départ à 8 h 00, 3 ravitaillements sur le parcours, 22 € (repères 2026)."],
+        [['27', 'trail court'], "Trail court 27 km : départ à 8 h 30, 2 ravitaillements sur le parcours. 18 € en solo, 20 € en duo féminin (repères 2026)."],
+        [['18', 'decouverte'], "Trail découverte 18 km : départ à 9 h 15, 1 ravitaillement sur le parcours, 15 € (repères 2026)."],
+        [['10 km', '10km', '10 k', 'le 10', 'nature', 'dix km'], "Course nature 10 km : départ à 10 h 00, en autonomie (pas de ravitaillement sur le parcours). 11 € en solo, 14 € en équipe mixte de deux (repères 2026)."],
+        [['heure', 'horaire', 'depart', 'quand', 'date', 'programme'], "La date 2027 est à confirmer. En 2026, la course avait lieu le dimanche 6 décembre, à la salle des Blanchets : 37 km à 8 h 00, 27 km à 8 h 30, 18 km à 9 h 15 et 10 km à 10 h 00."],
         [['certificat', 'pps', 'licence', 'medical', 'quel age', 'age min', 'mineur', 'enfant', 'reglement'], "Les conditions de participation (âge, licence ou justificatif médical) sont dans le règlement 2026, à télécharger sur la page Klikego de la course."],
-        [['photo'], "Les photos de l'édition 2025, dont celles d'Alexandre (Tame The World), sont en lien sur le site des Coureurs d'Extrême."],
+        [['photo'], "Les photos de l'édition 2026, signées NeoCed, sont en lien sur le site des Coureurs d'Extrême."],
         [['partenaire', 'sponsor'], "La course est soutenue par la ville de Thorigné-Fouillard. Les partenaires cités par le club : Trail Runner Foundation, l'Office national des forêts, Breizh Chrono, La Douceur des Fleurs, Céramique Sandrine Hamel, Boulangerie Kergourlay, Vergers la Réauté, Blot Immobilier et Le Carafon."],
         [['club', 'adher', 'entrainement', 'association', "coureurs d'extreme"], "Le trail est organisé par les Coureurs d'Extrême, club de course à pied de Thorigné-Fouillard affilié à la FFA. Entraînements le mardi et le jeudi à 18 h 30 à Cesson-Sévigné, renforcement le mercredi soir à Thorigné-Fouillard, sortie longue le week-end à 9 h 00. Les adhésions 2026-2027 sont ouvertes."],
         [['telephone', 'appeler', 'numero'], "Le club n'affiche pas de numéro de téléphone. Le plus simple est d'écrire à coureursdextreme@laposte.net ou de passer par le formulaire de contact du site."],
@@ -287,7 +289,7 @@ PAGE = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Trail du Porteur d'Eau 2026 : maquette de site par EventLyx</title>
+<title>Trail du Porteur d'Eau 2027 : maquette de site par EventLyx</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Fira+Sans:wght@400;500;600&display=swap">
@@ -304,22 +306,22 @@ PAGE = f'''<!DOCTYPE html>
 <section class="hero"><div class="g">
  <div class="t">
   <h1>Trail du<br><span class="nb">Porteur d'Eau</span></h1>
-  <p class="date">Dimanche 6 décembre 2026, à <span class="nb">Thorigné-Fouillard</span></p>
+  <p class="date">Édition 2027, date à confirmer, à <span class="nb">Thorigné-Fouillard</span></p>
   <p class="lead">Quatre courses de 10 à 37 km, entièrement en forêt de Rennes. Départ de la salle des Blanchets.</p>
-  <p class="etat" id="etat">Premier départ à <b>8 h 00</b>. Inscriptions closes depuis le vendredi 4 décembre.</p>
-  <div class="row"><a class="btn" href="#courses">Voir les courses</a><a class="btn l" href="#pratique">Retirer son dossard</a></div>
+  <p class="etat"><b>1 109 coureurs à l'arrivée le 6 décembre 2026.</b> Merci à tous, et rendez-vous en 2027.</p>
+  <div class="row"><a class="btn" href="#courses">Voir les courses</a><a class="btn l" href="{RES26}">Résultats 2026</a></div>
  </div>
  <div class="ph" style="--img:url(hero.jpg)" role="img" aria-label="Une allée de la forêt de Rennes en décembre : arbres nus et tapis de feuilles rousses"></div>
 </div></section>
 
-<nav class="matin" aria-label="Les quatre départs du dimanche matin"><div class="w"><ol>{matin}</ol></div></nav>
+<nav class="matin" aria-label="Les quatre départs du dimanche matin, horaires 2026"><div class="w"><ol>{matin}</ol></div></nav>
 
 <section class="sec" id="courses"><div class="w">
  <h2>Quatre courses, un même départ</h2>
  <p class="lead">Toutes partent de la salle des Blanchets, de la plus longue à la plus courte. Plus la distance est grande, plus il y a de ravitaillements sur le parcours.</p>
  <div class="courses">
 {courses} </div>
- <p class="note">Épreuves, horaires et tarifs de l'édition 2026, relevés sur Klikego. Les inscriptions sont closes depuis le vendredi 4 décembre à minuit. Le règlement et les conditions de participation sont sur <a href="{KLIK}">la page Klikego de la course</a>.</p>
+ <p class="note">Épreuves, horaires et tarifs de l'édition 2026, relevés sur Klikego : ceux de 2027 restent à confirmer. Le règlement et les conditions de participation 2026 sont sur <a href="{KLIK}">la page Klikego de la course</a>.</p>
 </div></section>
 
 <div class="band ph" style="--img:url(foret.jpg)" role="img" aria-label="Un chemin couvert de feuilles sous les arbres de la forêt de Rennes"><div class="w">
@@ -329,11 +331,11 @@ PAGE = f'''<!DOCTYPE html>
 
 <section class="sec" id="pratique"><div class="w">
  <h2>Le week-end de la course</h2>
- <p class="lead">Le dossard se retire la veille à Betton ou le matin même sur place. Tout le reste se passe à la salle des Blanchets, route de la Jutauderie.</p>
+ <p class="lead">Le déroulé de 2026, pour repère : dossard la veille à Betton ou le matin même sur place, et tout le reste à la salle des Blanchets, route de la Jutauderie. Les détails 2027 seront confirmés par le club.</p>
  <div class="we">
-  <div><p class="j">Samedi 5 décembre 2026</p><h3>Retrait des dossards</h3>
+  <div><p class="j">La veille</p><h3>Retrait des dossards</h3>
    <ul><li><b>De 14 h 30 à 19 h 30</b></li><li>Chez Decathlon Rennes Betton, au Village La Forme</li></ul></div>
-  <div><p class="j">Dimanche 6 décembre 2026</p><h3>Le matin, sur place</h3>
+  <div><p class="j">Le dimanche</p><h3>Le matin, sur place</h3>
    <ul><li><b>Dès 7 h 00</b> : retrait des dossards sur le site de départ</li><li><b>8 h 00, 8 h 30, 9 h 15, 10 h 00</b> : les quatre départs</li><li>Consigne pour les sacs, stationnement vélo</li></ul></div>
   <div><p class="j">Dimanche, après la ligne</p><h3>À l'arrivée</h3>
    <ul><li>Ravitaillement complet pour tout le monde</li><li><b>Galette-saucisse et vin chaud</b> offerts à tous les participants</li><li>Quelques vestiaires, sanitaires et douches, en nombre réduit</li></ul></div>
@@ -355,12 +357,12 @@ PAGE = f'''<!DOCTYPE html>
 
 <section class="sec" id="editions"><div class="w ed">
  <div>
-  <h2>L'édition précédente</h2>
-  <div class="chif"><div><b>1 107</b><span>coureurs à l'arrivée</span></div><div><b>75</b><span>bénévoles</span></div></div>
-  <p>C'était le dimanche 7 décembre 2025. Les résultats sont sur Klikego, et les photos de la course, dont celles d'Alexandre (Tame The World), sont en lien sur le site du club.</p>
-  <p style="margin:0"><a class="s" href="{KLIK25}">Édition 2025 sur Klikego</a> &nbsp; <a class="s" href="{SITE}">Photos sur le site du club</a></p>
+  <h2>L'édition 2026</h2>
+  <div class="chif"><div><b>1 109</b><span>coureurs à l'arrivée</span></div><div><b>75</b><span>bénévoles</span></div></div>
+  <p>C'était le dimanche 6 décembre 2026. Les résultats sont sur Klikego, et les photos de NeoCed sont en lien sur le site du club.</p>
+  <p style="margin:0"><a class="s" href="{RES26}">Résultats 2026 sur Klikego</a> &nbsp; <a class="s" href="{PHOTOS26}">Photos 2026</a></p>
  </div>
- <div class="suite"><h3>Édition 2027 : date à confirmer</h3><p>Pour 2026, les inscriptions avaient ouvert le vendredi 2 octobre à 18 h 00, sur Klikego.</p><p><a class="s" href="{FB}">La page Facebook du trail</a></p></div>
+ <div class="suite"><h3>Édition 2027 : date à confirmer</h3><p>Le club annonce une nouvelle édition en 2027. Pour 2026, les inscriptions avaient ouvert le vendredi 2 octobre à 18 h 00, sur Klikego.</p><p><a class="s" href="{FB}">La page Facebook du trail</a></p></div>
 </div></section>
 
 <section class="sec club" id="club"><div class="w g">
@@ -390,22 +392,9 @@ PAGE = f'''<!DOCTYPE html>
 <footer id="contact"><div class="w">
  <div><h3>Écrire au club</h3><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="{FORM}">Formulaire de contact</a></p><p>Inscriptions : Yolande, Jean-Pierre ou Tony, via <a href="{KLIK}">la page Klikego</a>.</p></div>
  <div><h3>Coureurs d'Extrême</h3><p>Centre de la vie associative<br>Esplanade des Droits de l'Homme<br>35235 Thorigné-Fouillard</p><p><a href="{FB}">Facebook</a> &nbsp; <a href="{IG}">Instagram</a> &nbsp; <a href="{STRAVA}">Strava</a></p></div>
- <div><h3>À propos de cette page</h3><p class="small">Maquette proposée par EventLyx. Informations relevées le 5 décembre 2026 sur coureursdextreme.fr, sur l'affiche de la course et sur la page Klikego de l'édition 2026.</p>{credit}</div>
+ <div><h3>À propos de cette page</h3><p class="small">Maquette proposée par EventLyx. Informations relevées les 5 et 16 décembre 2026 sur coureursdextreme.fr, sur l'affiche de la course et sur la page Klikego de l'édition 2026.</p>{credit}</div>
 </div></footer>
 {chat_html}
-<script>
-{{
- // Ligne d'état : compte à rebours avant le premier départ, puis bascule seule après la course.
- const T=Date.parse('2026-12-06T08:00:00+01:00'),e=document.getElementById('etat');
- const maj=()=>{{const d=T-Date.now();
-  if(d>0){{const m=Math.floor(d/60000),j=Math.floor(m/1440),h=Math.floor(m%1440/60);
-   const t=j>0?j+(j>1?' jours':' jour')+(h?' et '+h+' h':''):(h>0?h+' h '+String(m%60).padStart(2,'0'):(m%60)+' min');
-   e.innerHTML='Premier départ dans <b>'+t+'</b>. Inscriptions closes depuis le vendredi 4 décembre.'}}
-  else if(d>-8*3600000)e.innerHTML="<b>C'est aujourd'hui.</b> Départs à 8 h 00, 8 h 30, 9 h 15 et 10 h 00.";
-  else e.innerHTML="<b>L'édition 2026 a eu lieu le dimanche 6 décembre.</b> Édition 2027 : date à confirmer." }};
- maj();setInterval(maj,30000);
-}}
-</script>
 {chat_js}
 </body></html>
 '''
