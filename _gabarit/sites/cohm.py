@@ -15,7 +15,8 @@ THM_SIGN = 'https://in.sporkrono-inscriptions.fr/trail-hivernal-de-la-moselotte-
 EV = [
     dict(id='cross', nm='Cross du COHM', sub='Cross Super U', col='#ED8A20', txt='#1B181A', d='6', m='déc.', y='2026', mo=0,
          jour='Dimanche 6 décembre 2026', lieu='Base de loisirs, Saulxures-sur-Moselotte', court='500 m à 9 km, de l\'éveil athlé à la course des as',
-         st='Engagements par les clubs', stc='clubs', go='#cross'),
+         st='Passé', stc='wait', go='#cross', plus='Édition 2027 : date à confirmer',
+         liste='passé le dimanche 6 décembre 2026 · édition 2027 : date à confirmer'),
     dict(id='thm', nm='THM', sub='Trail Hivernal de la Moselotte', col='#167991', txt='#fff', d='21', m='févr.', y='2027', mo=2,
          jour='Dimanche 21 février 2027', lieu='Gymnase de Cornimont', court='14, 28 et 38 km, dans la neige des hauteurs',
          st='Inscriptions ouvertes', stc='ok', go='#thm'),
@@ -44,7 +45,7 @@ chat_css, chat_html, chat_js = block(dict(
     Q=[["📅 Prochaine course", "Quelle est la prochaine course ?"], ["❄️ THM", "C'est quoi le THM ?"], ["🐐 Chamois", "Quand a lieu le Trail des Chamois ?"],
        ["🌙 Foulées", "C'est quand les Foulées Bressaudes ?"], ["⛰️ Rainkopf", "Quelles distances au Rainkopf ?"], ["🥾 Marche", "Et la marche de Vagney ?"]],
     R=[
-        [['prochain', 'bientot', 'calendrier', 'saison'], "Le prochain rendez-vous est le Cross du COHM (Cross Super U), le dimanche 6 décembre 2026 à la base de loisirs de Saulxures-sur-Moselotte. Ensuite : THM le 21 février 2027, Trail des Chamois le 13 juin, Foulées Bressaudes le 17 juillet et Rainkopf Trail le 5 septembre 2027."],
+        [['prochain', 'bientot', 'calendrier', 'saison'], "Le prochain rendez-vous est le Trail Hivernal de la Moselotte (THM), le dimanche 21 février 2027 au gymnase de Cornimont, premier départ à 8 h 00. Ensuite : Trail des Chamois le 13 juin, Foulées Bressaudes le 17 juillet et Rainkopf Trail le 5 septembre 2027. Le Cross du COHM du 6 décembre 2026 est passé ; édition 2027 : date à confirmer."],
         [['tarif', 'prix', 'cout', 'combien', '€'], "THM : 35 € (38 km), 25 € (28 km), 14 € (14 km) en ligne, un peu plus sur place. Trail des Chamois : 23 € (23 km) et 12 € (12 km) en ligne. Les tarifs des autres courses 2027 ne sont pas encore publiés."],
         [['ligue', 'cancer'], "Une partie de la recette du THM est reversée à la Ligue contre le cancer."],
         [['repas'], "Au THM, un repas chaud à 15 € est servi dès 11 h 30, sur réservation jusqu'au 17 février. Au Rainkopf (édition 2026), le repas était à 15 €, de 12 h à 15 h 30."],
@@ -53,14 +54,14 @@ chat_css, chat_html, chat_js = block(dict(
         [['grand thm', '38'], "Le Grand THM : 38 km et 1 800 m de dénivelé, départ à 8 h 00 du gymnase de Cornimont, le dimanche 21 février 2027. 35 € en ligne, 39 € sur place."],
         [['mini thm', 'thm 14', '14 km'], "Le Mini THM : 14 km et 700 m de dénivelé, départ à 10 h 00. Ouvert aux juniors et plus. 14 € en ligne, 17 € sur place."],
         [['thm', 'hivernal', 'cornimont', 'neige', 'fevrier'], "Le THM (Trail Hivernal de la Moselotte) a lieu le dimanche 21 février 2027 au gymnase de Cornimont : 38 km (8 h 00), 28 km (9 h 00) et 14 km (10 h 00). Inscriptions ouvertes sur Sporkrono, 1 500 places au total."],
-        [['cross', 'super u', 'decembre', 'lac'], "Le Cross du COHM (Cross Super U) a lieu le dimanche 6 décembre 2026 à la base de loisirs de Saulxures-sur-Moselotte. Il sert de support aux Championnats des Vosges de cross. Il est réservé aux licenciés FFA, engagés par leur club sur cva.athle.fr avant le 3 décembre à 23 h 59."],
+        [['cross', 'super u', 'decembre', 'lac'], "Le Cross du COHM (Cross Super U) du dimanche 6 décembre 2026, à la base de loisirs de Saulxures-sur-Moselotte, est passé. Édition 2027 : date à confirmer. En 2026, il servait de support aux Championnats des Vosges de cross et il était réservé aux licenciés FFA, engagés par leur club sur cva.athle.fr."],
         [['chamois', 'bragard', 'juin', 'mini trail'], "Le Trail des Chamois (Trophée Philippe Bragard) a lieu le dimanche 13 juin 2027 à Saulxures-sur-Moselotte : trail de 23 km (840 m D+) à 9 h 00, mini trail de 12 km (420 m D+) à 10 h 00, et deux courses jeunes. Les inscriptions ne sont pas encore ouvertes."],
         [['foulee', 'bressaude', 'champtel', 'nocturne', 'juillet'], "Les Foulées Bressaudes se courent le soir, place du Champtel à La Bresse. Prochaine édition le samedi 17 juillet 2027. En 2026, la course des as partait à 21 h 00 et la course populaire à 20 h 30."],
         [['rainkopf', 'hohneck', 'champis', 'septembre', '40 km'], "Le Rainkopf Trail aura lieu le dimanche 5 septembre 2027 à la station La Bresse Hohneck. En 2026 : Rainkopf Trail 40 km (1 800 m D+), Trail Nature 25 km (925 m D+) et Tour des Champis 11 km (358 m D+)."],
         [['marche', 'vagney', 'randonn', 'marcher'], "La Marche populaire de Vagney propose des parcours de 5, 10 et 20 km, sans difficulté particulière. L'édition 2026 a été annulée, et la date 2027 n'est pas encore annoncée. Contact : D. Vernier, 07 86 87 98 38."],
         [['enfant', 'jeune', 'poussin', 'eveil', 'kid'], "Il y a des courses jeunes au Cross (de 500 m à 4 500 m selon l'âge), au Trail des Chamois (500 m à 11 h 30, 1 km à 11 h 45, gratuites) et aux Foulées Bressaudes."],
         [['pps', 'certificat', 'licence', 'medical'], "Pour le THM, la licence FFA ou le PPS est obligatoire. Le Cross est réservé aux licenciés FFA. Pour le Rainkopf 2026, il fallait la licence FFA 2026/27 ou un PPS."],
-        [['inscri', 'dossard'], "THM : inscriptions ouvertes sur Sporkrono, jusqu'au samedi 20 février à 12 h. Cross : engagements par les clubs sur cva.athle.fr. Trail des Chamois, Foulées et Rainkopf : inscriptions pas encore ouvertes pour 2027."],
+        [['inscri', 'dossard'], "THM : inscriptions ouvertes sur Sporkrono, jusqu'au samedi 20 février à 12 h. Trail des Chamois, Foulées et Rainkopf : inscriptions pas encore ouvertes pour 2027. Cross du COHM : l'édition 2026 est passée, édition 2027 : date à confirmer."],
         [['contact', 'mail', 'telephone', 'joindre', 'appeler'], "Vous pouvez écrire à cohm@laposte.net. Pour le THM : Hervé Claudel, 06 75 46 63 20. Pour le Cross : 03 29 24 11 61."],
         [['club', 'cohm', 'licen', 'adherer'], "Le COHM, c'est le Club Olympique de la Haute Moselotte. Les recettes de ses courses aident les déplacements des athlètes, surtout des plus jeunes, et le matériel d'entraînement."],
         [['bonjour', 'salut', 'hello', 'coucou'], "Bonjour ! Posez-moi votre question sur l'une des courses du COHM."],
@@ -103,9 +104,9 @@ h1,h2,h3{font-family:var(--ft);letter-spacing:-.02em;line-height:1.05;margin:0}
 .hero h1 .bande{display:inline-block;background:var(--noir);color:#fff;padding:0 .18em;margin-top:.08em}
 .hero .lead{font-size:20px;margin:22px 0 28px;max-width:30em}
 .next{background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(14,111,158,.15);max-width:560px}
-.next .cal{width:66px;flex:none;text-align:center;border-radius:12px;overflow:hidden;border:2px solid #ED8A20}
+.next .cal{width:66px;flex:none;text-align:center;border-radius:12px;overflow:hidden;border:2px solid #167991}
 .next .cal b{display:block;font:900 30px/1.1 var(--ft);padding-top:6px}
-.next .cal span{display:block;background:#ED8A20;color:var(--noir);font:800 12px/1.9 var(--ft);text-transform:uppercase}
+.next .cal span{display:block;background:#167991;color:#fff;font:800 12px/1.9 var(--ft);text-transform:uppercase}
 .next .inf{flex:1;min-width:200px}
 .next .inf small{display:block;font:700 12px/1.3 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
 .next .inf strong{display:block;font:800 19px/1.2 var(--ft);margin:3px 0 2px}
@@ -234,8 +235,8 @@ cards = ''
 for v in EV:
     dt = '%s<small>%s %s</small>' % (v['d'], v['m'], v['y']) if v['mo'] is not None else '<span style="font-size:30px">%s</span><small>date à venir</small>' % v['y']
     cards += '''<a class="card" href="%(go)s"><div class="hd" style="background:%(col)s;color:%(txt)s"><span class="dt">%(dt)s</span><span class="nm">%(nm)s<small>%(sub)s</small></span></div>
- <div class="bd"><p>%(court)s</p><p class="l">%(jour)s · %(lieu)s</p><div class="ft"><span class="st %(stc)s">%(st)s</span><span class="go">Voir la fiche →</span></div></div></a>
-''' % dict(v, dt=dt, nm=e(v['nm']))
+ <div class="bd"><p>%(court)s</p><p class="l">%(jour)s · %(lieu)s</p>%(plus)s<div class="ft"><span class="st %(stc)s">%(st)s</span><span class="go">Voir la fiche →</span></div></div></a>
+''' % dict(v, dt=dt, nm=e(v['nm']), plus='<p class="l">%s</p>' % v['plus'] if v.get('plus') else '')
 
 def tag(v, label):
     return '<span class="tag" style="background:%s;color:%s">%s</span>' % (v['col'], v['txt'], label)
@@ -247,17 +248,18 @@ FICHES = f'''
  <div class="txt">
   {tag(C['cross'], 'Rendez-vous 1 · Cross')}
   <h2>Cross du COHM</h2>
-  <p class="sous">Cross Super U · Championnats des Vosges de cross</p>
-  <p class="quand">Dimanche 6 décembre 2026</p>
+  <p class="sous">Cross Super U · support des Championnats des Vosges de cross en 2026</p>
+  <p class="quand">Passé · dimanche 6 décembre 2026</p>
   <p class="ou">Base de loisirs de Saulxures-sur-Moselotte, le long du lac</p>
-  <p>Des boucles de 500 m à 2 km autour du lac, de l'éveil athlé jusqu'à la course des as. Primes de la course des as : 100, 60 et 40 €, chez les hommes comme chez les femmes. Chaque enfant des courses éveil et poussins est récompensé.</p>
+  <p><strong>Édition 2027 : date à confirmer.</strong></p>
+  <p>Des boucles de 500 m à 2 km autour du lac, de l'éveil athlé jusqu'à la course des as. En 2026, les primes de la course des as étaient de 100, 60 et 40 €, chez les hommes comme chez les femmes, et chaque enfant des courses éveil et poussins était récompensé.</p>
   <ul class="info">
-   <li><b>Qui peut courir ?</b>Les licenciés FFA, engagés par leur club sur cva.athle.fr avant le 3 décembre à 23 h 59.</li>
-   <li><b>Sur place</b>Engagement possible jusqu'à 1 h avant le départ. Dossards à partir de 10 h 00.</li>
+   <li><b>Qui peut courir ?</b>En 2026 : les licenciés FFA, engagés par leur club sur cva.athle.fr.</li>
+   <li><b>Sur place</b>En 2026 : engagement possible jusqu'à 1 h avant le départ, dossards à partir de 10 h 00.</li>
   </ul>
   <p class="note">Partenaires : Super U, Groupama, Weldom, Comité des Vosges d'Athlétisme. Renseignements : 03 29 24 11 61.</p>
  </div>
- <div><p class="cap">Programme des départs</p><table class="tb">
+ <div><p class="cap">Le programme de l'édition 2026</p><table class="tb">
   <tr><th>Départ</th><th>Course</th><th>Distance</th></tr>
   <tr><td class="h">11 h 00 · 11 h 10</td><td>Éveils athlétiques M / F<small>Nés de 2018 à 2020</small></td><td><b>500 m</b></td></tr>
   <tr><td class="h">11 h 20 · 11 h 30</td><td>Poussins / Poussines<small>Nés en 2016 et 2017</small></td><td><b>1 000 m</b></td></tr>
@@ -413,9 +415,9 @@ PAGE = f'''<!DOCTYPE html>
   <h1>Six rendez-vous <span class="bande">dans la Haute Moselotte</span></h1>
   <p class="lead">Du cross de décembre au trail des crêtes en septembre, en passant par une marche : toutes les courses du COHM au même endroit, avec leurs dates, leurs distances et leurs inscriptions.</p>
   <div class="next">
-   <div class="cal"><b>6</b><span>déc.</span></div>
-   <div class="inf"><small>Prochain rendez-vous</small><strong>Cross du COHM</strong><span>Dimanche · base de loisirs de Saulxures</span></div>
-   <div class="count" aria-label="Temps restant avant le premier départ du cross"><div><b id="cj">–</b>jours</div><div><b id="ch">–</b>heures</div><div><b id="cm">–</b>min</div></div>
+   <div class="cal"><b>21</b><span>févr.</span></div>
+   <div class="inf"><small>Prochain rendez-vous</small><strong>Trail Hivernal de la Moselotte</strong><span>Dimanche&nbsp;21&nbsp;février&nbsp;2027, premier&nbsp;départ&nbsp;à&nbsp;8&nbsp;h</span></div>
+   <div class="count" aria-label="Temps restant avant le premier départ du Trail Hivernal de la Moselotte"><div><b id="cj">–</b>jours</div><div><b id="ch">–</b>heures</div><div><b id="cm">–</b>min</div></div>
   </div>
  </div>
  <div class="ph" role="img" aria-label="Un coureur du COHM sur les crêtes, pendant le Rainkopf Trail"></div>
@@ -434,7 +436,7 @@ PAGE = f'''<!DOCTYPE html>
   <h2>Le <span>COHM</span></h2>
   <p>Le Club Olympique de la Haute Moselotte organise ou co-organise six rendez-vous par saison, de Saulxures-sur-Moselotte à Cornimont, Vagney et La Bresse.</p>
   <p>Les recettes de ces manifestations contribuent aux déplacements des athlètes, notamment des plus jeunes, et au matériel d'entraînement.</p>
-  <ul>{''.join('<li><i style="background:%s"></i><span><b>%s</b> · %s</span></li>' % (v['col'], e(v['nm']), v['jour']) for v in EV)}</ul>
+  <ul>{''.join('<li><i style="background:%s"></i><span><b>%s</b> · %s</span></li>' % (v['col'], e(v['nm']), v.get('liste', v['jour'])) for v in EV)}</ul>
   <p style="font-size:16px;opacity:.75;margin-bottom:10px">Partenaires de la saison</p>
   <div class="parts"><span>Groupama</span><span>Super U</span><span>TS Informatique</span></div>
  </div>
@@ -448,7 +450,7 @@ PAGE = f'''<!DOCTYPE html>
 {chat_html}
 <script>
 {{
- const T=Date.parse('2026-12-06T11:00:00+01:00');
+ const T=Date.parse('2027-02-21T08:00:00+01:00');
  const tick=()=>{{let s=Math.max(0,Math.floor((T-Date.now())/1000));
   document.getElementById('cj').textContent=Math.floor(s/86400);
   document.getElementById('ch').textContent=Math.floor(s%86400/3600);
