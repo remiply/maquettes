@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Les courses · Trail du Haut-Barr 2027 : maquette de site par EventLyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<style>
+:root{--papier:#F5F2EC;--blanc:#FFFDF9;--encre:#17171A;--gris:#66635D;--trait:#DCD6CA;--rose:#B4234C;--rose2:#F0A9BB;--f:'Sofia Sans',system-ui,sans-serif;--ft:'Sofia Sans Extra Condensed','Sofia Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.6 var(--f)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p a,li a,dd a{text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--ft);font-weight:800;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.maq{background:var(--encre);color:#EDE8DE;font-size:13px;padding:7px 16px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.maq a{color:var(--rose2)}
+/* en-tête */
+.top{position:sticky;top:0;z-index:15;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--encre)}
+.top .w{display:flex;align-items:center;gap:26px;min-height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:54px;height:54px;mix-blend-mode:multiply}
+.logo b{display:block;font:800 29px/.9 var(--ft);text-transform:uppercase;white-space:nowrap}
+.logo small{display:block;font:600 12px/1.3 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-top:4px;white-space:nowrap}
+nav{margin-left:auto}
+.nav{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.nav a{display:block;text-decoration:none;font:600 16px/1 var(--f);padding:12px 13px;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--trait)}
+.nav a[aria-current=page]{border-color:var(--rose)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;background:var(--encre);color:var(--blanc);text-decoration:none;font:700 17px/1 var(--f);border:2px solid var(--encre);border-radius:4px;white-space:nowrap;transition:background .15s,color .15s}
+.btn:hover{background:var(--rose);border-color:var(--rose)}
+.btn.l{background:transparent;color:var(--encre)}
+.btn.l:hover{background:var(--encre);color:var(--blanc);border-color:var(--encre)}
+.btn.s{min-height:44px;padding:0 18px;font-size:16px}
+.on-encre .btn{background:var(--blanc);color:var(--encre);border-color:var(--blanc)}
+.on-encre .btn:hover{background:var(--rose2);border-color:var(--rose2)}
+.on-encre .btn.l{background:transparent;color:var(--blanc);border-color:rgba(255,253,249,.6)}
+.on-encre .btn.l:hover{background:var(--blanc);color:var(--encre)}
+/* accueil : héros */
+.hero .w{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;padding-top:60px;padding-bottom:64px}
+.kick{font:700 14px/1.3 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:0 0 16px}
+.hero h1{font-size:clamp(76px,10.6vw,158px);line-height:.84}
+.hero .date{font:800 clamp(30px,3.6vw,46px)/1 var(--ft);text-transform:uppercase;margin:22px 0 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero .date span{font:600 16px/1 var(--f);letter-spacing:.08em;color:var(--gris)}
+.hero .lead{font-size:20px;max-width:29em;margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.count{margin-top:34px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--trait);padding-top:22px}
+.count p{margin:0;font:600 13.5px/1.35 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);max-width:10em}
+.count div{display:flex;gap:22px}
+.count span{font:600 12.5px/1.2 var(--f);color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+.count b{display:block;font:800 50px/.9 var(--ft);color:var(--encre);letter-spacing:0}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:5/5.2;object-fit:cover;object-position:74% 50%;border-radius:4px}
+.hero figcaption{position:absolute;left:-18px;bottom:26px;background:var(--encre);color:var(--blanc);padding:12px 16px;font:600 14.5px/1.35 var(--f);max-width:15.5em;border-radius:4px}
+.hero figcaption b{display:block;font:800 26px/1 var(--ft);text-transform:uppercase;color:var(--rose2);margin-bottom:3px}
+/* tableau des départs */
+.dep{background:var(--encre);color:var(--blanc)}
+.dep .w{padding-top:64px;padding-bottom:70px}
+.dep .sh p{color:#BDB8AE}
+.tab{border-top:2px solid var(--blanc)}
+.lg{display:grid;grid-template-columns:118px minmax(0,1.5fr) minmax(0,1fr) 76px minmax(0,1.25fr) 40px;gap:20px;align-items:center;padding:17px 4px;border-bottom:1px solid rgba(255,253,249,.2);text-decoration:none;transition:background .15s}
+.lg:hover{background:rgba(255,253,249,.07)}
+.lg .h{font:800 50px/.9 var(--ft)}
+.lg .n b{display:block;font:800 31px/1 var(--ft);text-transform:uppercase}
+.lg .n small{font:600 13px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--rose2)}
+.lg .d{font:600 17px/1.3 var(--f)}
+.lg .d small{display:block;font-weight:400;font-size:15px;color:#BDB8AE}
+.lg .e{font:800 30px/1 var(--ft)}
+.lg .fl{font:400 26px/1 var(--f);text-align:right}
+.pst{display:inline-flex;align-items:center;gap:8px;font:700 13px/1.2 var(--f);letter-spacing:.07em;text-transform:uppercase}
+.pst::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#E0526F}
+.pst.ok::before{background:#58C886}
+.pst small{display:block;font:400 14px/1.3 var(--f);letter-spacing:0;text-transform:none;color:#BDB8AE}
+.st{display:flex;flex-direction:column;gap:3px}
+.st small{font:400 14.5px/1.3 var(--f);color:#BDB8AE;padding-left:18px}
+.tabn{margin:18px 0 0;font-size:15px;color:#BDB8AE}
+/* sections */
+.sec{padding:88px 0}
+.sec.bl{background:var(--blanc)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:18px 40px;flex-wrap:wrap;margin-bottom:38px}
+.sh h2{font-size:clamp(46px,5.6vw,80px)}
+.sh p{margin:0;max-width:31em;color:var(--gris)}
+/* accueil : le terrain */
+.ter{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.ter .tx p{margin:0 0 1em}
+.chf{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--encre)}
+.chf li{padding:16px 0 14px;border-bottom:1px solid var(--trait);font-size:15.5px;line-height:1.35;color:var(--gris)}
+.chf li:nth-child(odd){padding-right:18px;border-right:1px solid var(--trait)}
+.chf li:nth-child(even){padding-left:18px}
+.chf b{display:block;font:800 54px/.9 var(--ft);color:var(--encre)}
+.mos{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.mos img:first-child{grid-row:1/3;aspect-ratio:4/5;object-position:38% 50%}
+.mos img:nth-child(2){aspect-ratio:4/3}
+.mos img:nth-child(3){aspect-ratio:4/3;object-position:30% 50%}
+/* accueil : la carte */
+.pc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.cadre{background:var(--blanc);border:2px solid var(--encre);border-radius:4px;padding:16px}
+.sec.bl .cadre{background:var(--papier)}
+.carte{display:block;width:100%;height:auto;max-height:640px}
+.carte .tr{fill:none;stroke:var(--encre);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.carte.multi .t-52km{stroke:#B9B2A4}
+.carte.multi .t-29km{stroke:var(--encre)}
+.carte.multi .t-13km{stroke:var(--rose)}
+.carte .wp circle{fill:var(--rose);stroke:var(--blanc);stroke-width:1.6}
+.carte .wp text{fill:#fff;font-family:var(--f);font-weight:700;text-anchor:middle}
+.carte .rv,.profil .rv{fill:var(--blanc);stroke:var(--encre);stroke-width:2.2}
+.carte .sta circle:first-child{fill:var(--blanc);stroke:var(--encre);stroke-width:3}
+.carte .sta circle:last-child{fill:var(--encre)}
+.carte .ech path{stroke:var(--encre);stroke-width:2.4}
+.carte .ech text{font-family:var(--f);font-weight:600;fill:var(--encre)}
+.leg{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14.5px;color:var(--gris)}
+.leg li{display:flex;align-items:center;gap:8px}
+.leg i{flex:none;width:26px;height:4px;border-radius:2px;background:var(--encre)}
+.leg i.c52{background:#B9B2A4}.leg i.c13{background:var(--rose)}
+.leg i.pt{width:13px;height:13px;border-radius:50%;background:var(--rose)}
+.leg i.rav{width:10px;height:10px;border-radius:0;background:var(--blanc);border:2px solid var(--encre);transform:rotate(45deg);margin:0 2px}
+.leg i.dp{width:14px;height:14px;border-radius:50%;background:var(--encre);border:3px solid var(--blanc);box-shadow:0 0 0 2px var(--encre);margin:0 2px}
+.lieux{list-style:none;margin:26px 0 30px;padding:0;border-top:2px solid var(--encre)}
+.lieux li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--trait)}
+.lieux b{font:800 27px/1 var(--ft);text-transform:uppercase}
+.lieux span{font-size:15px;color:var(--gris);text-align:right}
+/* accueil : club + appel */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.duo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.duo h2{font-size:clamp(42px,4.8vw,68px);margin-bottom:18px}
+.fin{background:var(--rose);color:#fff}
+.fin .w{padding-top:60px;padding-bottom:62px;display:flex;justify-content:space-between;align-items:center;gap:26px 40px;flex-wrap:wrap}
+.fin h2{font-size:clamp(44px,5.4vw,78px)}
+.fin p{margin:10px 0 0;max-width:34em}
+.fin .btn{background:#fff;color:var(--encre);border-color:#fff}
+.fin .btn:hover{background:var(--encre);color:#fff;border-color:var(--encre)}
+/* en-tête des pages intérieures */
+.ph{border-bottom:2px solid var(--encre);background:var(--blanc)}
+.ph .w{padding-top:54px;padding-bottom:44px}
+.ph h1{font-size:clamp(64px,8.4vw,124px);line-height:.86}
+.ph p{margin:16px 0 0;max-width:36em;font-size:20px}
+.ancres{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.ancres a{display:flex;align-items:baseline;gap:9px;text-decoration:none;border:2px solid var(--encre);border-radius:4px;padding:8px 14px 7px;font:600 15px/1.2 var(--f)}
+.ancres a b{font:800 26px/1 var(--ft)}
+.ancres a:hover{background:var(--encre);color:var(--blanc)}
+/* les courses */
+.fiche{padding:76px 0;border-bottom:2px solid var(--encre);scroll-margin-top:76px}
+.fiche:nth-of-type(even){background:var(--blanc)}
+.fiche:nth-of-type(even) .cadre{background:var(--papier)}
+.fh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}
+.fh .code{font:700 14px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:0 0 12px}
+.fh h2{font-size:clamp(52px,6.4vw,92px)}
+.big{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 20px;padding:18px 0;border-top:2px solid var(--encre);border-bottom:1px solid var(--trait)}
+.big div{font:600 13px/1.2 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.big b{display:block;font:800 60px/.9 var(--ft);color:var(--encre);letter-spacing:0;text-transform:none}
+.big b small{font-size:.5em;margin-left:3px}
+.dl{margin:22px 0 26px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0}
+.dl dt,.dl dd{margin:0;padding:11px 0;border-bottom:1px solid var(--trait)}
+.dl dt{font:700 12.5px/1.5 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);padding-top:14px}
+.etat{display:inline-flex;align-items:center;gap:9px;font:700 14px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:4px;background:var(--encre);color:var(--blanc)}
+.etat::before{content:"";width:10px;height:10px;border-radius:50%;background:#E0526F}
+.etat.ok::before{background:#58C886}
+.prf{margin-top:34px}
+.prf h3{font-size:30px;margin-bottom:12px}
+.profil{display:block;width:100%;height:auto}
+.profil .gr{stroke:var(--trait);stroke-width:1}
+.profil .ax{font:500 12.5px var(--f);fill:var(--gris)}
+.profil .aire{fill:rgba(23,23,26,.09)}
+.profil .ligne{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linejoin:round}
+.profil .rvt{stroke:var(--encre);stroke-width:1.2;stroke-dasharray:3 4}
+.profil .wp path{stroke:var(--rose);stroke-width:1.3}
+.profil .wp circle{fill:var(--rose)}
+.profil .wp text{fill:#fff;font:700 11.5px var(--f);text-anchor:middle}
+.pscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pas{list-style:none;counter-reset:p;margin:22px 0 0;padding:0;columns:3;column-gap:34px}
+.pas li{counter-increment:p;break-inside:avoid;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;padding:9px 0;border-bottom:1px solid var(--trait)}
+.pas li::before{content:counter(p);grid-row:1/3;width:27px;height:27px;border-radius:50%;background:var(--rose);color:#fff;font:700 13.5px/27px var(--f);text-align:center;margin-top:2px}
+.pas b{font:800 23px/1.05 var(--ft);text-transform:uppercase}
+.pas span{font-size:14.5px;color:var(--gris)}
+.src{margin:20px 0 0;font-size:14.5px;color:var(--gris);max-width:62em}
+/* infos pratiques */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.cols h2,.un h2{font-size:clamp(42px,4.8vw,66px);margin-bottom:20px}
+.jr{list-style:none;margin:0;padding:0;border-top:2px solid var(--encre)}
+.jr li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.jr b{font:800 40px/.9 var(--ft)}
+.jr span small{display:block;color:var(--gris);font-size:15.5px}
+.tb{width:100%;border-collapse:collapse;border-top:2px solid var(--encre)}
+.tb th{text-align:left;font:700 12.5px/1.2 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);padding:12px 12px 12px 0;border-bottom:1px solid var(--trait)}
+.tb td{padding:13px 12px 13px 0;border-bottom:1px solid var(--trait);vertical-align:top}
+.tb td b{font:800 26px/1 var(--ft);text-transform:uppercase}
+.tb .pst small{color:var(--gris)}
+.box{background:var(--blanc);border:2px solid var(--encre);border-radius:4px;padding:26px 26px 22px}
+.sec.bl .box{background:var(--papier)}
+.box h3{font-size:32px;margin-bottom:12px}
+.box p{margin:0 0 .8em}.box p:last-child{margin:0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{position:relative;padding:8px 0 8px 28px;border-bottom:1px solid var(--trait)}
+.ck li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:6px;border-left:3px solid var(--rose);border-bottom:3px solid var(--rose);transform:rotate(-45deg)}
+.note{border-left:4px solid var(--rose);padding:4px 0 4px 18px;margin:24px 0 0}
+.note b{font:800 26px/1 var(--ft);text-transform:uppercase;display:block;margin-bottom:4px}
+.ban{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--encre);color:var(--blanc);border-radius:4px;overflow:hidden}
+.ban img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.ban div{padding:40px 40px 36px}
+.ban h2{font-size:clamp(40px,4.6vw,62px);margin-bottom:16px}
+.ban p{margin:0 0 1em;color:#E4DFD5}
+/* le club */
+.clb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.clb img.g{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.clb .lgo{display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--encre);border-radius:4px;padding:30px}
+.clb .lgo img{width:min(100%,330px)}
+.clb h2{font-size:clamp(42px,4.8vw,68px);margin-bottom:18px}
+.vals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--encre);border-bottom:2px solid var(--encre)}
+.vals li{padding:26px 20px 24px 0;font:800 clamp(30px,3.2vw,44px)/1 var(--ft);text-transform:uppercase}
+.vals li+li{padding-left:22px;border-left:1px solid var(--trait)}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:start}
+.ct h2{font-size:clamp(42px,4.8vw,66px);margin-bottom:18px}
+.mel{display:inline-block;font:800 clamp(30px,4.2vw,58px)/1 var(--ft);text-decoration:none;border-bottom:4px solid var(--rose);padding-bottom:4px;margin:6px 0 26px;word-break:break-word}
+.mel:hover{color:var(--rose)}
+.rs{list-style:none;margin:0;padding:0;border-top:2px solid var(--encre)}
+.rs a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--trait);text-decoration:none}
+.rs b{font:800 27px/1 var(--ft);text-transform:uppercase}
+.rs span{font-size:15.5px;color:var(--gris);text-align:right}
+.rs a:hover b{color:var(--rose)}
+.faq{display:grid;gap:10px}
+.faq a{display:block;text-decoration:none;background:var(--blanc);border:2px solid var(--encre);border-radius:4px;padding:15px 18px 13px}
+.faq a:hover{background:var(--encre);color:var(--blanc)}
+.faq b{display:block;font:800 25px/1.05 var(--ft);text-transform:uppercase}
+.faq span{font-size:15.5px;opacity:.75}
+/* pied de page */
+footer{background:var(--encre);color:#E4DFD5;font-size:15.5px}
+footer .w{padding-top:56px;padding-bottom:30px}
+.fg{display:grid;grid-template-columns:1.1fr .8fr 1.3fr;gap:44px}
+footer img{width:170px;margin-bottom:16px}
+footer h3{font-size:24px;color:var(--blanc);margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer a{color:var(--blanc);text-decoration-color:rgba(255,253,249,.35);text-underline-offset:3px}
+footer p{margin:0 0 .8em}
+.small{font-size:13.5px;color:#A9A49A}
+.bas{margin-top:38px;padding-top:18px;border-top:1px solid rgba(255,253,249,.18);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1060px){
+ .top .w{flex-wrap:wrap;gap:0 16px;min-height:0;padding-top:9px}
+ .logo{margin-right:auto}
+ nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:6px -32px 0;padding:0 32px;width:calc(100% + 64px)}
+ nav::-webkit-scrollbar{display:none}
+ .nav{margin:0;width:max-content}
+ .nav a{padding:10px 12px}
+ .fiche{scroll-margin-top:120px}
+}
+@media(max-width:900px){
+ .hero .w,.ter,.pc,.duo,.fh,.cols,.clb,.ct,.ban{grid-template-columns:minmax(0,1fr);gap:34px}
+
+ .hero figure img{aspect-ratio:16/10;object-position:70% 40%}
+ .hero figcaption{left:12px;bottom:12px}
+ .hero .w{padding-top:26px;padding-bottom:48px}
+ .lg{grid-template-columns:84px minmax(0,1fr) auto;gap:6px 16px;padding:18px 0}
+ .lg .h{font-size:42px;grid-row:1/3;align-self:start}
+ .lg .d{grid-column:2/4}
+ .lg .e{grid-row:1;grid-column:3}
+ .lg .st{grid-column:2/4}
+ .lg .fl{display:none}
+ .tri{grid-template-columns:minmax(0,1fr)}
+ .pas{columns:2}
+ .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vals li:nth-child(3){padding-left:0;border-left:0}
+ .vals li:nth-child(n+3){border-top:1px solid var(--trait)}
+ .fg{grid-template-columns:minmax(0,1fr);gap:30px}
+ .sec{padding:64px 0}
+ .fiche{padding:56px 0}
+ .ban img{min-height:220px;max-height:300px}
+ .pc .cadre{order:2}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ .w{padding:0 20px}
+ nav{margin:6px -20px 0;padding:0 20px;width:calc(100% + 40px)}
+ .logo img{width:44px;height:44px}
+ .logo b{font-size:25px}
+ .logo small{font-size:11px;letter-spacing:.06em}
+ .btn.s{padding:0 14px;font-size:15px;min-height:42px}
+ .hero h1{font-size:23.5vw}
+ .hero .lead{font-size:18px}
+ .count{gap:14px}
+ .count div{gap:18px}
+ .count b{font-size:44px}
+ .acts .btn{flex:1 1 100%}
+ .pas{columns:1}
+ .dl{grid-template-columns:minmax(0,1fr)}
+ .dl dt{border:0;padding:12px 0 0}
+ .dl dd{padding-top:2px}
+ .big{gap:22px}
+ .big b{font-size:52px}
+ .profil{min-width:640px}
+ .jr li{grid-template-columns:84px minmax(0,1fr);gap:12px}
+ .jr b{font-size:34px}
+ .tb th:nth-child(3),.tb td:nth-child(3){display:none}
+ .box{padding:22px 20px 18px}
+ .ban div{padding:28px 22px 24px}
+ .fin .btn{width:100%}
+ .lieux span{font-size:14px}
+ .maq{font-size:12px}
+}
+
+/* assistant (démo) : même présentation que l'assistant EventLyx du Challenge du Montcalm */
+.cb{position:fixed;right:max(2vw,16px);bottom:24px;z-index:28;width:64px;height:64px;border:0;border-radius:50%;background:#B4234C;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(180,35,76,.45);transition:transform .15s}
+.cb:hover{transform:scale(1.06)}
+.cb svg{width:30px;height:30px;grid-area:1/1}
+.cb .ix{display:none}.cb.on .ic{display:none}.cb.on .ix{display:block}
+.tz{position:fixed;right:max(2vw,16px);bottom:100px;z-index:27;width:264px;background:#fff;color:#17171A;border-radius:14px 14px 4px 14px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:12px 34px 12px 14px;font:14.5px/1.35 'Sofia Sans',system-ui,sans-serif;cursor:pointer;display:none}
+.tz.on{display:block}
+.tz b{display:block;font-weight:800}
+.tz span{opacity:.72;font-size:13.5px}
+.tz button{position:absolute;top:2px;right:2px;width:32px;height:32px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:inherit;opacity:.6;border-radius:50%}
+.tz button:hover{opacity:1}
+.cw{position:fixed;right:max(2vw,16px);bottom:100px;z-index:28;width:min(390px,calc(100vw - 32px));height:min(640px,calc(100vh - 153px));background:#F7F4EE;color:#17171A;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:'Sofia Sans',system-ui,sans-serif}
+.cw.on{display:flex}
+.cw header{position:relative;flex:none;background:linear-gradient(135deg,#CC4A6E,#B4234C 55%,#7E1432);color:#fff;padding:16px 16px 30px;display:flex;align-items:center;gap:12px;clip-path:polygon(0 0,100% 0,100% 82%,95% 92%,90% 84%,84% 96%,78% 86%,71% 95%,64% 83%,57% 94%,50% 85%,43% 97%,36% 86%,29% 94%,22% 84%,15% 96%,8% 87%,0 95%)}
+.cw header div{flex:1}
+.cw header small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.9}
+.cw header b{display:block;font-size:20px;font-weight:800;font-style:italic;line-height:1.1}
+.cw header em{font-style:normal;font-size:13px;display:flex;align-items:center;gap:6px;margin-top:3px}
+.cw header em::before{content:"";width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cw header button{appearance:none;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cw header button:hover{background:rgba(255,255,255,.34)}
+.cw header button svg{width:18px;height:18px}
+.cw .av{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none;display:grid;place-items:center;background:#fff;color:#B4234C;font-weight:900;font-size:15px;letter-spacing:-.02em}
+.msgs{flex:1;overflow-y:auto;padding:4px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.day{align-self:center;font-size:12.5px;opacity:.6;margin:4px 0 6px}
+.msg{max-width:82%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.42}
+.msg.a{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.06);margin-left:34px;position:relative}
+.msg.a::before{content:"THB";position:absolute;left:-34px;bottom:0;width:26px;height:26px;border-radius:50%;background:#B4234C;color:#fff;font:900 10px/26px 'Sofia Sans',system-ui,sans-serif;text-align:center}
+.msg.a strong{color:#B4234C;font-weight:800}
+.msg.a p{margin:0}.msg.a p+p{margin-top:.8em}
+.msg.a a{color:#B4234C}
+.msg.u{background:#B4234C;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:flex;gap:5px;align-items:center;min-height:42px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#B4234C;opacity:.35;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{opacity:1;transform:translateY(-3px)}}
+.chips{flex:none;display:flex;gap:8px;padding:4px 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{appearance:none;flex:none;border:1px solid rgba(180,35,76,.35);background:#fff;color:#B4234C;font:700 13.5px/1.2 'Sofia Sans',system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chips button:hover{background:#B4234C;color:#fff}
+.cw form{flex:none;display:flex;align-items:center;gap:6px;margin:0 12px;padding:5px 5px 5px 16px;background:#fff;border:2px solid #B4234C;border-radius:999px}
+.cw input{flex:1;min-width:0;min-height:40px;border:0;outline:0;background:none;font:16px 'Sofia Sans',system-ui,sans-serif;color:#17171A}
+.cw form:focus-within{box-shadow:0 0 0 3px rgba(180,35,76,.25)}
+.cw form button{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#B4234C;color:#fff;cursor:pointer;display:grid;place-items:center}
+.cw form button svg{width:18px;height:18px}
+.cw .note{flex:none;margin:0;padding:8px 16px 12px;text-align:center;font-size:11.5px;line-height:1.4;opacity:.7}
+@media(max-width:760px){.cw{left:8px;right:8px;top:68px;bottom:24px;width:auto;height:auto}.cb.on{display:none}.tz{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+</style>
+</head>
+<body>
+<div class="maq"><span>Maquette de refonte réalisée par EventLyx pour le Trail du Haut-Barr. Ce n'est pas le site officiel.</span><a href="https://www.trailduhautbarr.com/">Site actuel du trail</a></div>
+<header class="top"><div class="w">
+ <a class="logo" href="index.html"><img src="logo-tdlr.jpg" alt="Logo des Trailers de la Rose" width="54" height="54"><span><b>Trail du Haut-Barr</b><small>Saverne · 7 mars 2027</small></span></a>
+ <nav aria-label="Navigation principale"><ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="courses.html" aria-current="page">Les courses</a></li><li><a href="infos.html">Infos pratiques</a></li><li><a href="club.html">Le club</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+ <a class="btn s" href="https://in.sporkrono-inscriptions.fr/thb2027/">S'inscrire</a>
+</div></header>
+<main>
+<section class="ph"><div class="w">
+ <p class="kick">Dimanche 7 mars 2027</p>
+ <h1>Les courses</h1>
+ <p>Trois trails et une marche nordique, tous au départ du stade du Haut-Barr. Chaque format a sa carte, son profil et ses points de passage.</p>
+ <div class="ancres"><a href="#thb52"><b>7 h 00</b>Le trail long · 52 km</a><a href="#thb29"><b>9 h 00</b>Le trail court · 29 km</a><a href="#marche"><b>9 h 15</b>La marche nordique · 7 km</a><a href="#thb13"><b>10 h 30</b>Le trail sprint · 13,5 km</a></div>
+</div></section>
+
+<section class="fiche" id="thb52"><div class="w">
+ <div class="fh">
+  <div>
+   <p class="code">THB 52 · départ à 7 h 00</p>
+   <h2>Le trail long</h2>
+   <div class="big"><div><b>52<small>km</small></b>distance</div><div><b>2 100<small>m</small></b>dénivelé positif</div><div><b>42<small>€</small></b>inscription</div></div>
+   <p>La grande boucle : elle reprend le début du 29 km jusqu'à Stambach, puis part chercher la grotte Saint-Vit, le château de Greifenstein et le Saut du Prince Charles avant de revenir par le Brotsch, les Géroldseck et le Haut-Barr.</p>
+   <dl class="dl">
+    <dt>Ravitaillements</dt><dd>Trois : km 22, km 36 (Herrgott) et km 44 (Stambach, au retour)</dd>
+    <dt>Barrières</dt><dd>Km 22 à 10 h 30 · km 44 à 14 h 30 · arrivée à 16 h 00 au plus tard</dd>
+    <dt>Âge</dt><dd>Né(e)s jusqu'en 2007 (à partir d'espoirs)</dd>
+    <dt>Bâtons</dt><dd>Autorisés</dd>
+    <dt>Eau conseillée</dt><dd>1 à 1,5 litre</dd>
+    <dt>Places</dt><dd><span class="etat ok">Places disponibles</span></dd>
+   </dl>
+   <div class="acts"><a class="btn" href="https://in.sporkrono-inscriptions.fr/thb2027/">S'inscrire</a></div>
+  </div>
+  <div><div class="cadre"><svg class="carte " viewBox="14 20 542 969" role="img" aria-label="Tracé du parcours"><polyline class="tr t-52km" points="521,269.2 515.6,266.5 515.1,263.5 516.7,260.3 519.9,259.2 529,263.3 530.5,265.4 530.3,268.1 526,271.7 524.7,275.2 509.9,268.8 508.2,266 509.3,263.6 495.8,257.7 484.4,283.5 480.6,286.6 475.3,293.8 471.3,300.6 465.6,314.5 445.7,339.2 437.9,350.9 426.1,364.5 411.9,391 384.4,421.4 375.5,429.8 374.3,433.9 376.6,436.5 377.4,453.9 379.5,464.2 379.2,466.8 374,476.3 372.6,486 370.4,488.5 365.4,490.2 363.8,491.8 365.1,500.4 364.3,501.4 359.3,502.3 356.2,505.3 345.8,524.7 340.4,531.1 337.3,538 335.4,536 334.7,538.4 333.3,537.2 332.4,538.3 326.5,539.7 323.4,538.6 323.4,540.9 321,541 314.9,544.3 318,542.3 316.5,538.1 308.9,527.7 306.5,514.9 301.6,509.7 296.8,509.5 280.9,517.9 266.8,521.6 264.1,521.2 264.1,520 259.3,523.7 261.3,530.5 268.4,536.6 273,534.4 276.3,534.8 288.8,540.9 294,545.2 302.1,559 320.6,579.6 324,587.3 322.8,587.9 319.3,579.7 318.8,585.3 320,588.4 324.1,592.8 327.5,600.7 332.5,605.2 335.7,614.8 336.9,623.9 334.9,631.7 334.9,636.2 333,639.1 333.5,649.8 327.7,646.9 327.2,652.5 328.1,655.7 326.2,658.6 327.3,669 326.4,672.2 314.8,693.1 308.7,698.5 304.6,700.3 301.7,705.2 292.8,711.4 283.6,713.8 280.5,715.6 279.4,716.7 277.4,726.4 267.1,723.9 266.9,731.6 264.6,735.3 262.5,729 259.6,727.6 258.1,729.5 258.4,731.8 257.2,733.7 252.5,730.2 249,729.7 245.2,730.1 244.2,731.8 242.3,729.6 239.8,731.8 236.5,739.4 236.3,742.7 242.3,767 246.2,770.8 247,774.9 240.9,794.1 232.2,809.4 228.8,813.9 220.5,820.3 217.3,824.6 219,828.6 225.4,833.9 227.5,839.1 226.8,844.3 223.2,848.5 221,853.7 222.2,866.4 220.1,866.2 213.9,869.2 207.9,868.6 203.8,869.5 196.1,872.4 180.6,875.6 154.6,886.3 144.5,891.6 136.5,897.3 128.1,900.8 110.6,904.7 93.4,898.7 94.3,902.3 92.3,901.9 91.6,904.9 83.2,920.2 76.3,928 77.3,930 74.9,932 78.3,932.5 70.5,938.9 66.2,938.9 68.3,942.2 67.9,943.9 62.3,944.9 61,946.1 48.3,962.9 42.6,955.9 40.3,947.9 42.7,934 48.3,915.9 51.4,912.2 66,900.5 64.8,878.2 69.9,867.2 75.7,864.5 89.8,872.1 95,872.8 104.4,877.2 112.1,878.2 118.9,874.5 130.2,864 137.6,861.1 129.7,858.9 122.8,862.3 120.5,862.3 118,861.4 115.4,856.6 115.5,854.9 122.7,845.6 123.6,838.8 127.1,834.4 132,823 133.7,814.6 132,813 131.7,798.2 133.7,795.2 138,792 138.1,789.8 141.7,782.6 145.2,777.9 149.2,764.7 147.9,754.4 143,752 134,738.3 135.4,736.4 132.2,737.3 131.8,736.2 133.6,730 135.4,727 137.6,726 141.4,700.8 142.4,699.6 140.2,697.1 139.2,691 142.7,693.2 143.8,691.8 145.7,683.5 153.8,663.6 152.4,659.6 153.8,658.4 154.8,653.8 159.5,643.9 163.1,639.6 163.5,663.5 160.2,686.1 164.3,681.5 171.2,669.8 185.2,635.2 185.2,615.3 180.4,609.3 181.2,605.6 182.5,604.7 183.7,608.4 189.6,610.3 193.1,613.2 195.8,623.9 198.9,611.7 198.9,609.8 196.4,606.9 196.5,604.7 203.7,596.5 205.6,588 206,580 214.4,566.8 213.1,559.9 214.5,559.3 215.5,560.2 213.4,552.6 210.5,545.1 204.6,537.1 202,530.5 198.2,509.4 201.5,487.9 203.8,481.2 208.4,475 217.8,466.6 220.4,462.6 221.5,455.1 224.8,449.6 233.4,438.8 243.1,428.9 244.4,421.6 241.2,413.8 241.5,411 236.2,405.8 235.8,403.6 237.7,399.3 236.9,397.6 241.1,391.5 242.5,391.3 241.2,387.9 241.7,385.9 246.2,382 251,380.5 250.3,378.2 248.9,379.4 244.6,379.9 245.8,377.5 242.2,377.4 245,375.4 239.7,375.3 244.2,372.3 242.7,371.4 247.8,369.3 246.4,368.5 246.6,367.5 254.7,363.6 260,359.5 259.8,357.7 262.5,352.4 257.5,352.6 258.9,350.4 256,351.1 257,346.7 252.2,349.2 252.1,346.7 248.7,345 247.1,345.3 246.8,343.8 235.8,346.9 243,335.4 247.2,321.5 254.2,312.2 267.2,302 280.8,299.6 285.7,297.6 299.1,297 301.1,296 302,293.2 299,292 294.3,279.1 296.3,271.4 302.3,264.2 320.3,249.7 322.5,245.6 328,240.5 340.8,231.9 365.3,223.5 370.3,223.4 374.7,226.4 381,225.2 379.6,226.5 400,228.9 409.4,227 409.1,228.6 411.7,228.3 421.3,224.4 426.1,218.5 426,216.5 421.1,211.1 417.5,204.5 414.9,202.1 405.4,197.3 405.8,195.8 421.7,191.8 425.2,187.7 448.6,184.6 454.6,185.4 457.3,177.5 464.8,173.4 451.2,170.7 451,169.9 453.6,166.4 452.7,161.4 461.3,140.8 462.6,141.7 460.9,132.8 463.5,133.8 461.5,130.1 464.7,129.8 461.5,126 447.8,118.1 441.8,113.4 447.6,103.4 463,108.9 456.5,100.7 453.3,94.4 448.6,87.7 421.8,76.2 418.9,72.7 409.2,66.5 407.5,61.5 404,57.8 399.9,56.8 392.6,52 377.1,46 370.4,50.7 369.9,52.6 364.3,58.9 361.9,63.4 361.6,66.4 367.4,71 373.5,80.6 383.9,107.6 390.2,113.2 395.6,116 403,118.8 416.2,126.2 429.6,130.7 435,135.5 434.6,145.4 438.5,144.6 439.3,148.1 447.9,149.3 446.5,153.9 432.4,166.4 426.7,168.8 406.3,174 404.1,176 413.3,180.4 430.6,184.9 448.6,184.6 443.3,186 419.8,188.5 408.6,188.5 372.4,177.6 364.6,173.2 353,169.8 352.2,168.6 342.4,165 323.7,162.7 321.9,159.1 318.4,156.5 311.8,153.9 307.8,150.3 294.7,133.6 292.4,134.2 290.9,136.1 275.4,138.8 272.4,140.4 267,140.5 260.3,143.3 251.9,143.1 260,138.2 272.6,126.1 274.1,122.6 272.5,118.9 271.2,124 266,126.8 267.2,124.1 262.3,125.8 262.5,124 268.3,120.6 268.9,116.5 268.1,116.1 267.9,118.5 266.3,120.5 264,119.9 263.5,118.5 256.9,119.9 245.7,124.5 240.6,125 224.6,123.1 220.4,122.1 210.5,114.7 199.2,108.2 190.3,107.2 182.2,111.2 175,110 168.8,107.2 163.9,99.8 160.1,96.6 155.7,95 145.2,98.6 130.8,99.7 129.1,98.5 129.1,96.2 123.9,96.2 111.1,99.3 88.3,92 87.9,89.3 82.2,86.9 70.7,86.6 68.3,87.8 66.5,91.3 63.8,129.6 59.2,144.9 56.3,165.8 46.3,203.4 43,220.4 41.2,249.9 43.6,250.9 45,260.7 49.7,263 63.8,265 62,262.3 71,263.6 80.6,263.2 90.3,260.9 97.4,257.7 112.5,248.7 121.9,235.5 128,219.9 133.1,212.5 134.9,211.8 143.2,218.2 147.6,220 160.6,209 164.5,208.1 173.6,213.5 184.9,224.9 188.3,222.2 191.6,223.3 195.2,223 203.4,218.8 215.6,225.8 222.9,231.7 221.5,237 214.1,246 211.4,247.7 214.3,259.2 211.4,261.3 205.4,277.8 195.5,288.1 167.9,303.9 146.2,319.5 144.1,324.4 145.3,330.3 156.9,336.9 171.5,349.7 175.3,357.4 180,361.9 180.6,372.7 186.3,380.8 190.7,382.6 205.1,383.9 220.2,387.3 228.9,385.5 243.9,377.8 245.8,377.5 244.6,379.9 248.9,379.4 250.3,378.2 251,380.5 246.2,382 242.3,385 241.2,387.9 242.5,391.3 241.1,391.5 236.7,398.1 253.1,395.1 246.3,397.8 248.5,398.6 262.8,398.2 267.4,400 268.3,402.9 270.2,403.7 270.1,405.8 274.8,407.9 273.9,410.2 276.5,412.8 275.7,417.6 278.2,419.6 278,421.4 279.6,422.8 279.3,425.1 283,427.8 281.1,430.2 283.5,434.1 283.2,439.1 284.1,441.5 281,467.3 281.4,471.9 285.1,483.7 288.3,489.7 288.9,493.5 297.5,501.4 299.5,501.9 301.2,504.5 300.1,506.6 301.6,509.7 306.5,514.9 308.9,527.7 314.2,533.8 318,542.3 323.4,540.9 323.4,538.6 326.5,539.7 332.4,538.3 333.3,537.2 334.7,538.4 335.4,536 337.3,538 340.4,531.1 339.6,526.1 344.8,507.6 352.2,500.2 364.8,490.8 368.5,469.5 371.5,466.3 372,463.8 371.3,458.5 369.5,454.7 369.8,449.8 368.2,448.8 369.3,435.7 371.1,428.3 366.8,420.6 366.5,416.5 361.3,412.8 361.6,409.4 363.2,408.4 367,408.6 365.6,409.6 366,412 368.6,412.3 370.3,413.9 374.5,410.7 383.5,400.4 389.3,391.9 391.2,385.6 396.3,379.8 398.4,370.6 403.4,361 406.8,359.1 431,327 429.6,325.4 424.5,324.7 447.6,310.5 452.3,309.3 453.2,305 451,301.3 450.5,298 455.9,286.2 463.8,274.1 470.9,267.4 476.1,258 485,249 491.9,253 495.8,257.7 509.3,263.6 508.2,266 509.9,268.8 524.7,275.2 525.8,272 530.1,268.3 530.5,265.7 529.3,263.5 519.9,259.1 516.9,260.2 515.2,263.2 515.4,266.5 520.9,269.3"/><rect class="rv" x="229.3" y="384.9" width="19.4" height="19.4" transform="rotate(45 239.0 394.6)"/><rect class="rv" x="165.3" y="100.3" width="19.4" height="19.4" transform="rotate(45 175.0 110.0)"/><rect class="rv" x="230.2" y="388.1" width="19.4" height="19.4" transform="rotate(45 239.9 397.8)"/><g class="wp"><circle cx="314.9" cy="544.3" r="15.6"/><text x="314.9" y="550.2" font-size="17.5">1</text></g><g class="wp"><circle cx="318.7" cy="580.2" r="15.6"/><text x="318.7" y="586.1" font-size="17.5">2</text></g><g class="wp"><circle cx="327.6" cy="654.2" r="15.6"/><text x="327.6" y="660.1" font-size="17.5">3</text></g><g class="wp"><circle cx="256.4" cy="732.5" r="15.6"/><text x="256.4" y="738.4" font-size="17.5">4</text></g><g class="wp"><circle cx="88.4" cy="909.9" r="15.6"/><text x="88.4" y="915.8" font-size="17.5">5</text></g><g class="wp"><circle cx="132.1" cy="806.7" r="15.6"/><text x="132.1" y="812.6" font-size="17.5">6</text></g><g class="wp"><circle cx="141.0" cy="706.4" r="15.6"/><text x="141.0" y="712.3" font-size="17.5">7</text></g><g class="wp"><circle cx="239.0" cy="394.6" r="15.6"/><text x="239.0" y="400.5" font-size="17.5">8</text></g><g class="wp"><circle cx="297.1" cy="297.0" r="15.6"/><text x="297.1" y="302.9" font-size="17.5">9</text></g><g class="wp"><circle cx="379.6" cy="226.5" r="15.6"/><text x="379.6" y="232.4" font-size="17.5">10</text></g><g class="wp"><circle cx="425.1" cy="76.9" r="15.6"/><text x="425.1" y="82.8" font-size="17.5">11</text></g><g class="wp"><circle cx="268.9" cy="117.1" r="15.6"/><text x="268.9" y="123.0" font-size="17.5">12</text></g><g class="wp"><circle cx="272.7" cy="397.8" r="15.6"/><text x="272.7" y="403.7" font-size="17.5">13</text></g><g class="wp"><circle cx="349.3" cy="538.1" r="15.6"/><text x="349.3" y="544.0" font-size="17.5">14</text></g><g class="wp"><circle cx="365.9" cy="410.8" r="15.6"/><text x="365.9" y="416.7" font-size="17.5">15</text></g><g class="wp"><circle cx="398.4" cy="370.6" r="15.6"/><text x="398.4" y="376.5" font-size="17.5">16</text></g><g class="wp"><circle cx="448.3" cy="347.1" r="15.6"/><text x="448.3" y="353.0" font-size="17.5">17</text></g><g class="sta"><circle cx="521.0" cy="269.2" r="19.5"/><circle cx="521.0" cy="269.2" r="7.8"/></g><g class="ech"><path d="M342 975h200"/><text x="542" y="967" font-size="19.5" text-anchor="end">2 km</text></g></svg><ul class="leg"><li><i class="dp"></i>Départ et arrivée</li><li><i class="pt"></i>Points de passage</li><li><i class="rav"></i>Ravitaillements</li></ul></div></div>
+ </div>
+ <div class="prf">
+  <h3>Profil et points de passage</h3>
+  <div class="pscroll"><svg class="profil" viewBox="0 0 1000 250" role="img" aria-label="Profil altimétrique"><path class="gr" d="M46 220.0H992"/><text class="ax" x="40" y="224.0" text-anchor="end">150 m</text><path class="gr" d="M46 182.8H992"/><text class="ax" x="40" y="186.8" text-anchor="end">250 m</text><path class="gr" d="M46 145.6H992"/><text class="ax" x="40" y="149.6" text-anchor="end">350 m</text><path class="gr" d="M46 108.4H992"/><text class="ax" x="40" y="112.4" text-anchor="end">450 m</text><path class="gr" d="M46 71.2H992"/><text class="ax" x="40" y="75.2" text-anchor="end">550 m</text><path class="gr" d="M46 34.0H992"/><text class="ax" x="40" y="38.0" text-anchor="end">650 m</text><text class="ax" x="46.0" y="242" text-anchor="middle">0 km</text><text class="ax" x="229.3" y="242" text-anchor="middle">10 km</text><text class="ax" x="412.7" y="242" text-anchor="middle">20 km</text><text class="ax" x="596.0" y="242" text-anchor="middle">30 km</text><text class="ax" x="779.3" y="242" text-anchor="middle">40 km</text><text class="ax" x="962.7" y="242" text-anchor="middle">50 km</text><polygon class="aire" points="46.0,220.0 46.0,185.4 49.9,186.5 53.9,186.1 57.7,180.9 61.8,175.7 65.6,172.4 69.7,166.1 73.5,160.1 77.5,154.2 81.4,151.2 85.4,143.4 89.3,138.9 93.3,133.3 97.2,120.3 101.2,115.8 105.0,117.0 109.1,117.3 112.9,114.0 117.0,103.9 120.8,95.8 124.8,83.1 128.7,76.8 132.7,77.9 136.6,89.8 140.6,91.7 144.4,98.0 148.5,93.9 152.3,88.3 156.4,86.8 160.2,86.1 164.2,86.1 168.1,92.8 172.1,106.2 176.0,117.3 180.0,128.5 183.9,130.0 187.9,123.7 191.8,112.5 195.8,106.5 199.6,93.1 203.7,80.9 207.5,73.1 211.5,83.1 215.4,96.9 219.4,102.4 223.3,99.5 227.3,98.4 231.2,96.5 235.2,95.0 239.0,87.6 243.1,69.7 246.9,58.9 251.0,60.4 254.8,63.8 258.9,64.1 262.7,61.9 266.7,50.7 270.6,51.1 274.6,56.7 278.5,71.9 282.5,81.2 286.4,83.8 290.4,81.6 294.2,80.1 298.3,82.4 302.1,81.2 306.1,86.8 310.0,90.5 314.0,90.9 317.9,95.4 321.9,98.4 325.8,91.7 329.8,77.9 333.6,68.2 337.7,70.1 341.5,67.5 345.6,76.4 349.4,87.6 353.4,92.4 357.3,83.5 361.3,78.6 365.2,82.7 369.2,87.2 373.1,93.9 377.1,104.3 380.9,112.5 385.0,121.4 388.8,127.7 392.9,130.3 396.7,147.1 400.8,154.5 404.6,161.2 408.6,167.9 412.5,175.4 416.5,180.6 420.4,184.3 424.4,186.5 428.3,185.8 432.3,187.6 436.1,188.4 440.2,187.6 444.0,194.7 448.0,201.0 451.9,199.5 455.9,188.0 459.8,176.8 463.8,162.3 467.7,147.8 471.7,137.4 475.5,135.2 479.6,132.2 483.4,126.6 487.5,133.3 491.3,127.7 495.4,123.7 499.2,124.4 503.2,127.0 507.1,133.3 511.1,140.4 515.0,145.6 519.0,157.1 522.9,172.8 526.9,182.4 530.7,189.5 534.8,195.8 538.6,194.7 542.6,188.0 546.5,176.1 550.5,179.1 554.4,188.0 558.4,187.3 562.3,183.2 566.3,176.8 570.1,168.3 574.2,157.9 578.0,151.6 582.1,141.9 585.9,135.6 590.0,134.1 593.8,134.8 597.8,134.1 601.7,141.9 605.7,151.2 609.6,154.5 613.6,162.3 617.5,173.9 621.5,178.7 625.3,184.7 629.4,192.1 633.2,197.3 637.2,193.6 641.1,191.4 645.1,187.3 649.0,182.8 653.0,180.2 656.9,178.7 660.9,178.0 664.8,176.1 668.8,164.2 672.6,154.9 676.7,154.5 680.5,148.6 684.5,138.2 688.4,130.3 692.4,130.3 696.3,128.9 700.3,126.3 704.2,121.4 708.2,120.3 712.0,129.6 716.1,142.3 719.9,153.8 724.0,163.8 727.8,173.1 731.8,173.1 735.7,174.2 739.7,175.4 743.6,179.8 747.6,184.3 751.5,187.6 755.5,188.4 759.3,188.0 763.4,183.5 767.2,169.8 771.3,159.0 775.1,150.1 779.1,141.1 783.0,135.6 787.0,128.1 790.9,119.6 794.9,114.7 798.8,112.5 802.8,109.9 806.6,120.3 810.7,130.7 814.5,143.0 818.6,153.8 822.4,171.3 826.5,180.9 830.3,191.0 834.3,192.5 838.2,197.3 842.2,196.6 846.1,195.8 850.1,195.1 854.0,199.5 858.0,201.0 861.8,195.8 865.9,188.0 869.7,172.4 873.8,159.0 877.6,140.8 881.6,129.2 885.5,114.0 889.5,97.2 893.4,85.0 897.4,77.2 901.2,81.6 905.3,92.0 909.1,106.9 913.2,113.2 917.0,114.0 921.0,108.0 924.9,109.9 928.9,107.3 932.8,103.9 936.8,108.8 940.7,117.3 944.7,115.5 948.5,117.0 952.6,121.4 956.4,125.1 960.5,134.8 964.3,146.3 968.4,154.9 972.2,165.3 976.2,173.5 980.1,180.9 984.1,186.1 988.0,186.5 992.0,185.4 992.0,220.0"/><polyline class="ligne" points="46.0,185.4 49.9,186.5 53.9,186.1 57.7,180.9 61.8,175.7 65.6,172.4 69.7,166.1 73.5,160.1 77.5,154.2 81.4,151.2 85.4,143.4 89.3,138.9 93.3,133.3 97.2,120.3 101.2,115.8 105.0,117.0 109.1,117.3 112.9,114.0 117.0,103.9 120.8,95.8 124.8,83.1 128.7,76.8 132.7,77.9 136.6,89.8 140.6,91.7 144.4,98.0 148.5,93.9 152.3,88.3 156.4,86.8 160.2,86.1 164.2,86.1 168.1,92.8 172.1,106.2 176.0,117.3 180.0,128.5 183.9,130.0 187.9,123.7 191.8,112.5 195.8,106.5 199.6,93.1 203.7,80.9 207.5,73.1 211.5,83.1 215.4,96.9 219.4,102.4 223.3,99.5 227.3,98.4 231.2,96.5 235.2,95.0 239.0,87.6 243.1,69.7 246.9,58.9 251.0,60.4 254.8,63.8 258.9,64.1 262.7,61.9 266.7,50.7 270.6,51.1 274.6,56.7 278.5,71.9 282.5,81.2 286.4,83.8 290.4,81.6 294.2,80.1 298.3,82.4 302.1,81.2 306.1,86.8 310.0,90.5 314.0,90.9 317.9,95.4 321.9,98.4 325.8,91.7 329.8,77.9 333.6,68.2 337.7,70.1 341.5,67.5 345.6,76.4 349.4,87.6 353.4,92.4 357.3,83.5 361.3,78.6 365.2,82.7 369.2,87.2 373.1,93.9 377.1,104.3 380.9,112.5 385.0,121.4 388.8,127.7 392.9,130.3 396.7,147.1 400.8,154.5 404.6,161.2 408.6,167.9 412.5,175.4 416.5,180.6 420.4,184.3 424.4,186.5 428.3,185.8 432.3,187.6 436.1,188.4 440.2,187.6 444.0,194.7 448.0,201.0 451.9,199.5 455.9,188.0 459.8,176.8 463.8,162.3 467.7,147.8 471.7,137.4 475.5,135.2 479.6,132.2 483.4,126.6 487.5,133.3 491.3,127.7 495.4,123.7 499.2,124.4 503.2,127.0 507.1,133.3 511.1,140.4 515.0,145.6 519.0,157.1 522.9,172.8 526.9,182.4 530.7,189.5 534.8,195.8 538.6,194.7 542.6,188.0 546.5,176.1 550.5,179.1 554.4,188.0 558.4,187.3 562.3,183.2 566.3,176.8 570.1,168.3 574.2,157.9 578.0,151.6 582.1,141.9 585.9,135.6 590.0,134.1 593.8,134.8 597.8,134.1 601.7,141.9 605.7,151.2 609.6,154.5 613.6,162.3 617.5,173.9 621.5,178.7 625.3,184.7 629.4,192.1 633.2,197.3 637.2,193.6 641.1,191.4 645.1,187.3 649.0,182.8 653.0,180.2 656.9,178.7 660.9,178.0 664.8,176.1 668.8,164.2 672.6,154.9 676.7,154.5 680.5,148.6 684.5,138.2 688.4,130.3 692.4,130.3 696.3,128.9 700.3,126.3 704.2,121.4 708.2,120.3 712.0,129.6 716.1,142.3 719.9,153.8 724.0,163.8 727.8,173.1 731.8,173.1 735.7,174.2 739.7,175.4 743.6,179.8 747.6,184.3 751.5,187.6 755.5,188.4 759.3,188.0 763.4,183.5 767.2,169.8 771.3,159.0 775.1,150.1 779.1,141.1 783.0,135.6 787.0,128.1 790.9,119.6 794.9,114.7 798.8,112.5 802.8,109.9 806.6,120.3 810.7,130.7 814.5,143.0 818.6,153.8 822.4,171.3 826.5,180.9 830.3,191.0 834.3,192.5 838.2,197.3 842.2,196.6 846.1,195.8 850.1,195.1 854.0,199.5 858.0,201.0 861.8,195.8 865.9,188.0 869.7,172.4 873.8,159.0 877.6,140.8 881.6,129.2 885.5,114.0 889.5,97.2 893.4,85.0 897.4,77.2 901.2,81.6 905.3,92.0 909.1,106.9 913.2,113.2 917.0,114.0 921.0,108.0 924.9,109.9 928.9,107.3 932.8,103.9 936.8,108.8 940.7,117.3 944.7,115.5 948.5,117.0 952.6,121.4 956.4,125.1 960.5,134.8 964.3,146.3 968.4,154.9 972.2,165.3 976.2,173.5 980.1,180.9 984.1,186.1 988.0,186.5 992.0,185.4"/><path class="rvt" d="M447.5 199.9V220.0"/><rect class="rv" x="443.0" y="215.5" width="9" height="9" transform="rotate(45 447.5 220.0)"/><path class="rvt" d="M706.0 118.4V220.0"/><rect class="rv" x="701.5" y="215.5" width="9" height="9" transform="rotate(45 706.0 220.0)"/><path class="rvt" d="M860.0 198.4V220.0"/><rect class="rv" x="855.5" y="215.5" width="9" height="9" transform="rotate(45 860.0 220.0)"/><g class="wp"><path d="M128.5 69.4V76.4"/><circle cx="128.5" cy="60.4" r="9.5"/><text x="128.5" y="64.4">1</text></g><g class="wp"><path d="M165.2 78.7V85.7"/><circle cx="165.2" cy="69.7" r="9.5"/><text x="165.2" y="73.7">2</text></g><g class="wp"><path d="M181.7 104.1V131.1"/><circle cx="181.7" cy="95.1" r="9.5"/><text x="181.7" y="99.1">3</text></g><g class="wp"><path d="M207.3 66.4V73.4"/><circle cx="207.3" cy="57.4" r="9.5"/><text x="207.3" y="61.4">4</text></g><g class="wp"><path d="M267.8 43.7V50.7"/><circle cx="267.8" cy="34.7" r="9.5"/><text x="267.8" y="38.7">5</text></g><g class="wp"><path d="M332.0 62.3V69.3"/><circle cx="332.0" cy="53.3" r="9.5"/><text x="332.0" y="57.3">6</text></g><g class="wp"><path d="M354.0 85.4V92.4"/><circle cx="354.0" cy="76.4" r="9.5"/><text x="354.0" y="80.4">7</text></g><g class="wp"><path d="M447.5 192.9V199.9"/><circle cx="447.5" cy="183.9" r="9.5"/><text x="447.5" y="187.9">8</text></g><g class="wp"><path d="M487.8 127.8V134.8"/><circle cx="487.8" cy="118.8" r="9.5"/><text x="487.8" y="122.8">9</text></g><g class="wp"><path d="M513.5 136.4V143.4"/><circle cx="513.5" cy="127.4" r="9.5"/><text x="513.5" y="131.4">10</text></g><g class="wp"><path d="M574.0 150.9V157.9"/><circle cx="574.0" cy="141.9" r="9.5"/><text x="574.0" y="145.9">11</text></g><g class="wp"><path d="M685.8 134.5V141.5"/><circle cx="685.8" cy="125.5" r="9.5"/><text x="685.8" y="129.5">12</text></g><g class="wp"><path d="M860.0 191.4V198.4"/><circle cx="860.0" cy="182.4" r="9.5"/><text x="860.0" y="186.4">13</text></g><g class="wp"><path d="M898.5 70.9V77.9"/><circle cx="898.5" cy="61.9" r="9.5"/><text x="898.5" y="65.9">14</text></g><g class="wp"><path d="M933.3 96.9V103.9"/><circle cx="933.3" cy="87.9" r="9.5"/><text x="933.3" y="91.9">15</text></g><g class="wp"><path d="M944.3 88.5V115.5"/><circle cx="944.3" cy="79.5" r="9.5"/><text x="944.3" y="83.5">16</text></g><g class="wp"><path d="M949.8 110.7V117.7"/><circle cx="949.8" cy="101.7" r="9.5"/><text x="949.8" y="105.7">17</text></g></svg></div>
+  <ol class="pas"><li><b>Tour du Brotsch</b><span>km 4,5 · 536 m</span></li><li><b>Rocher du Brotsch</b><span>km 6,5 · 511 m</span></li><li><b>Schaeferplatz</b><span>km 7,4 · 389 m</span></li><li><b>Rocher du Hibou</b><span>km 8,8 · 544 m</span></li><li><b>Geissfels</b><span>km 12,1 · 605 m</span></li><li><b>Château d'Ochsenstein</b><span>km 15,6 · 555 m</span></li><li><b>Col du Krappenfels</b><span>km 16,8 · 493 m</span></li><li><b>Stambach</b><span>km 21,9 · 204 m</span></li><li><b>Grotte Saint-Vit</b><span>km 24,1 · 379 m</span></li><li><b>Château de Greifenstein</b><span>km 25,5 · 356 m</span></li><li><b>Saut du Prince Charles</b><span>km 28,8 · 317 m</span></li><li><b>Rocher du Breitkopf</b><span>km 34,9 · 361 m</span></li><li><b>Stambach, au retour</b><span>km 44,4 · 208 m</span></li><li><b>Tour du Brotsch, second passage</b><span>km 46,5 · 532 m</span></li><li><b>Château du Grand-Géroldseck</b><span>km 48,4 · 462 m</span></li><li><b>Tour du télégraphe Chappe</b><span>km 49,0 · 431 m</span></li><li><b>Château du Haut-Barr</b><span>km 49,3 · 425 m</span></li></ol>
+  <p class="src">Kilométrages et altitudes approximatifs, lus sur la trace officielle. <a href="https://www.trailduhautbarr.com/documents/traces/thb-2027-52km.gpx">Trace GPX officielle</a> · <a href="https://www.openrunner.com/route-details/23141220">Voir sur OpenRunner</a>.</p>
+ </div>
+</div></section>
+<section class="fiche" id="thb29"><div class="w">
+ <div class="fh">
+  <div>
+   <p class="code">THB 29 · départ à 9 h 00</p>
+   <h2>Le trail court</h2>
+   <div class="big"><div><b>29<small>km</small></b>distance</div><div><b>1 200<small>m</small></b>dénivelé positif</div><div><b>26<small>€</small></b>inscription</div></div>
+   <p>Le Brotsch d'entrée, puis le point haut du parcours au Geissfels, le château d'Ochsenstein et la descente sur Stambach. Le retour repasse par la tour du Brotsch avant d'enchaîner les ruines jusqu'au Haut-Barr.</p>
+   <dl class="dl">
+    <dt>Ravitaillements</dt><dd>Deux : km 7 et km 22 (Stambach)</dd>
+    <dt>Barrières</dt><dd>Km 22 à 13 h 00 · arrivée à 16 h 00 au plus tard</dd>
+    <dt>Âge</dt><dd>Né(e)s jusqu'en 2007 (à partir d'espoirs)</dd>
+    <dt>Bâtons</dt><dd>Autorisés</dd>
+    <dt>Eau conseillée</dt><dd>1 à 1,5 litre</dd>
+    <dt>Places</dt><dd><span class="etat">Complet</span> · liste d'attente ouverte sur Sporkrono</dd>
+   </dl>
+   <div class="acts"><a class="btn" href="https://in.sporkrono-inscriptions.fr/thb2027/">Rejoindre la liste d'attente</a></div>
+  </div>
+  <div><div class="cadre"><svg class="carte " viewBox="14 223 542 766" role="img" aria-label="Tracé du parcours"><polyline class="tr t-29km" points="521,269.2 515.6,266.5 515.1,263.5 516.7,260.3 519.9,259.2 529,263.3 530.5,265.4 530.3,268.1 526,271.7 524.7,275.2 509.9,268.8 508.2,266 509.3,263.6 495.8,257.7 484.4,283.5 480.6,286.6 475.3,293.8 471.3,300.6 465.6,314.5 445.7,339.2 437.9,350.9 426.1,364.5 411.9,391 384.4,421.4 375.5,429.8 374.3,433.9 376.6,436.5 377.4,453.9 379.5,464.2 379.2,466.8 374,476.3 372.6,486 370.4,488.5 365.4,490.2 363.8,491.8 365.1,500.4 364.3,501.4 359.3,502.3 356.2,505.3 345.8,524.7 340.4,531.1 337.3,538 335.4,536 334.7,538.4 333.3,537.2 332.4,538.3 326.5,539.7 323.4,538.6 323.4,540.9 321,541 314.9,544.3 318,542.3 316.5,538.1 308.9,527.7 306.5,514.9 301.6,509.7 296.8,509.5 280.9,517.9 266.8,521.6 264.1,521.2 264.1,520 259.3,523.7 261.3,530.5 268.4,536.6 273,534.4 276.3,534.8 288.8,540.9 294,545.2 302.1,559 320.6,579.6 324,587.3 322.8,587.9 319.3,579.7 318.8,585.3 320,588.4 324.1,592.8 327.5,600.7 332.5,605.2 335.7,614.8 336.9,623.9 334.9,631.7 334.9,636.2 333,639.1 333.5,649.8 327.7,646.9 327.2,652.5 328.1,655.7 326.2,658.6 327.3,669 326.4,672.2 314.8,693.1 308.7,698.5 304.6,700.3 301.7,705.2 292.8,711.4 283.6,713.8 280.5,715.6 279.4,716.7 277.4,726.4 267.1,723.9 266.9,731.6 264.6,735.3 262.5,729 259.6,727.6 258.1,729.5 258.4,731.8 257.2,733.7 252.5,730.2 249,729.7 245.2,730.1 244.2,731.8 242.3,729.6 239.8,731.8 236.5,739.4 236.3,742.7 242.3,767 246.2,770.8 247,774.9 240.9,794.1 232.2,809.4 228.8,813.9 220.5,820.3 217.3,824.6 219,828.6 225.4,833.9 227.5,839.1 226.8,844.3 223.2,848.5 221,853.7 222.2,866.4 220.1,866.2 213.9,869.2 207.9,868.6 203.8,869.5 196.1,872.4 180.6,875.6 154.6,886.3 144.5,891.6 136.5,897.3 128.1,900.8 110.6,904.7 93.4,898.7 94.3,902.3 92.3,901.9 91.6,904.9 83.2,920.2 76.3,928 77.3,930 74.9,932 78.3,932.5 70.5,938.9 66.2,938.9 68.3,942.2 67.9,943.9 62.3,944.9 61,946.1 49.1,962.6 46.9,961.9 44.4,959.2 41.2,952.5 40.3,947.9 42.7,934 48.3,915.9 51.4,912.2 66,900.5 64.8,878.2 69.9,867.2 75.7,864.5 89.8,872.1 95,872.8 104.4,877.2 112.1,878.2 118.9,874.5 130.2,864 137.6,861.1 129.7,858.9 122.8,862.3 120.5,862.3 118,861.4 115.4,856.6 115.5,854.9 122.7,845.6 123.6,838.8 127.1,834.4 132,823 133.7,814.6 132,813 131.7,798.2 133.7,795.2 138,792 138.1,789.8 141.7,782.6 145.2,777.9 149.2,764.7 147.9,754.4 143,752 134,738.3 135.4,736.4 132.2,737.3 131.8,736.2 133.6,730 135.4,727 137.6,726 141.4,700.8 142.4,699.6 140.2,697.1 139.2,691 142.7,693.2 143.8,691.8 145.7,683.5 153.8,663.6 152.4,659.6 153.8,658.4 154.8,653.8 159.5,643.9 162.6,639.9 163.5,639.8 163.8,642.2 163.5,663.5 160.2,686.1 164.3,681.5 171.2,669.8 185.2,635.2 185.2,615.3 180.4,609.3 181.2,605.6 182.5,604.7 183.7,608.4 189.6,610.3 193.1,613.2 195.8,623.9 198.9,611.7 198.9,609.8 196.4,606.9 196.5,604.7 203.7,596.5 205.6,588 206,580 214.4,566.8 213.1,559.9 214.5,559.3 215.5,560.2 210.5,545.1 204.6,537.1 200.3,523.5 198.2,509.4 201.5,487.9 203.8,481.2 208.4,475 214.9,469.8 220.4,462.6 221.5,455.1 224.8,449.6 233.4,438.8 243.1,428.9 244.4,421.6 241.2,413.8 241.5,411 235.9,404.9 237.5,398.2 253.1,395.1 246.3,397.8 248.5,398.6 262.8,398.2 267.4,400 268.3,402.9 270.2,403.7 270.1,405.8 274.8,407.9 273.9,410.2 276.5,412.8 275.7,417.6 278.2,419.6 278,421.4 279.6,422.8 279.3,425.1 283,427.8 281.1,430.2 283.5,434.1 283.2,439.1 284.1,441.5 281,466.8 281.4,471.9 288.9,493.5 297.5,501.4 299.5,501.9 301.2,504.5 300.1,506.6 301.6,509.7 306.5,514.9 308.9,527.7 314.2,533.8 318,542.3 323.4,540.9 323.4,538.6 326.5,539.7 332.4,538.3 333.3,537.2 334.7,538.4 335.4,536 337.1,538.1 340.4,531.1 339.6,526.1 344.8,507.6 352.2,500.2 364.8,490.8 368.5,469.5 371.5,466.3 372,463.8 371.3,458.5 369.5,454.7 369.8,449.8 368.2,448.8 369.3,435.7 371.1,428.3 366.8,420.6 366.5,416.5 361.3,412.8 361.7,409.2 367,408.6 365.6,409.6 366,412 368.6,412.3 370.3,413.9 374.5,410.7 383.2,400.8 389.3,391.9 391.2,385.6 396.3,379.8 398.4,370.6 403.4,361 406.8,359.1 431,327 429.6,325.4 424.5,324.7 447.6,310.5 452.3,309.3 453.2,305 451,301.3 450.5,298 455.9,286.2 463.8,274.1 470.9,267.4 476.1,258 485,249 491.9,253 495.8,257.7 509.3,263.6 508.2,266 509.9,268.8 524.7,275.2 525.8,272 530.1,268.3 530.5,265.7 529.3,263.5 519.9,259.1 516.9,260.2 515.2,263.2 515.4,266.5 520.9,269.3"/><rect class="rv" x="319.9" y="646.5" width="15.3" height="15.3" transform="rotate(45 327.6 654.2)"/><rect class="rv" x="232.2" y="390.1" width="15.3" height="15.3" transform="rotate(45 239.9 397.8)"/><g class="wp"><circle cx="314.9" cy="544.3" r="12.3"/><text x="314.9" y="549.0" font-size="13.8">1</text></g><g class="wp"><circle cx="318.7" cy="580.2" r="12.3"/><text x="318.7" y="584.9" font-size="13.8">2</text></g><g class="wp"><circle cx="327.6" cy="654.2" r="12.3"/><text x="327.6" y="658.9" font-size="13.8">3</text></g><g class="wp"><circle cx="256.4" cy="732.5" r="12.3"/><text x="256.4" y="737.2" font-size="13.8">4</text></g><g class="wp"><circle cx="88.4" cy="909.9" r="12.3"/><text x="88.4" y="914.6" font-size="13.8">5</text></g><g class="wp"><circle cx="132.1" cy="806.7" r="12.3"/><text x="132.1" y="811.4" font-size="13.8">6</text></g><g class="wp"><circle cx="141.0" cy="706.4" r="12.3"/><text x="141.0" y="711.1" font-size="13.8">7</text></g><g class="wp"><circle cx="239.9" cy="397.8" r="12.3"/><text x="239.9" y="402.5" font-size="13.8">8</text></g><g class="wp"><circle cx="342.4" cy="538.1" r="12.3"/><text x="342.4" y="542.8" font-size="13.8">9</text></g><g class="wp"><circle cx="366.0" cy="412.0" r="12.3"/><text x="366.0" y="416.7" font-size="13.8">10</text></g><g class="wp"><circle cx="399.5" cy="369.4" r="12.3"/><text x="399.5" y="374.1" font-size="13.8">11</text></g><g class="wp"><circle cx="417.2" cy="344.4" r="12.3"/><text x="417.2" y="349.1" font-size="13.8">12</text></g><g class="sta"><circle cx="521.0" cy="269.2" r="15.4"/><circle cx="521.0" cy="269.2" r="6.2"/></g><g class="ech"><path d="M342 975h200"/><text x="542" y="967" font-size="15.4" text-anchor="end">2 km</text></g></svg><ul class="leg"><li><i class="dp"></i>Départ et arrivée</li><li><i class="pt"></i>Points de passage</li><li><i class="rav"></i>Ravitaillements</li></ul></div></div>
+ </div>
+ <div class="prf">
+  <h3>Profil et points de passage</h3>
+  <div class="pscroll"><svg class="profil" viewBox="0 0 1000 250" role="img" aria-label="Profil altimétrique"><path class="gr" d="M46 220.0H992"/><text class="ax" x="40" y="224.0" text-anchor="end">200 m</text><path class="gr" d="M46 178.7H992"/><text class="ax" x="40" y="182.7" text-anchor="end">300 m</text><path class="gr" d="M46 137.3H992"/><text class="ax" x="40" y="141.3" text-anchor="end">400 m</text><path class="gr" d="M46 96.0H992"/><text class="ax" x="40" y="100.0" text-anchor="end">500 m</text><path class="gr" d="M46 54.7H992"/><text class="ax" x="40" y="58.7" text-anchor="end">600 m</text><text class="ax" x="46.0" y="242" text-anchor="middle">0 km</text><text class="ax" x="208.5" y="242" text-anchor="middle">5 km</text><text class="ax" x="371.1" y="242" text-anchor="middle">10 km</text><text class="ax" x="533.6" y="242" text-anchor="middle">15 km</text><text class="ax" x="696.2" y="242" text-anchor="middle">20 km</text><text class="ax" x="858.7" y="242" text-anchor="middle">25 km</text><polygon class="aire" points="46.0,220.0 46.0,202.2 49.9,202.2 53.8,203.5 57.7,204.3 61.6,202.6 65.8,198.9 69.7,196.0 73.6,191.5 77.5,191.1 81.4,185.3 85.3,182.8 89.2,179.1 93.1,176.2 97.4,170.8 101.3,167.5 105.2,167.5 109.1,164.2 113.0,157.2 116.9,154.3 120.8,152.2 124.7,150.6 128.6,147.7 132.8,140.2 136.7,133.2 140.6,127.8 144.5,124.1 148.4,125.8 152.3,126.2 156.2,127.8 160.1,126.2 164.3,123.3 168.2,119.1 172.1,111.7 176.0,107.2 179.9,100.1 183.8,92.3 187.7,86.1 191.6,81.5 195.5,81.9 199.8,82.8 203.7,90.6 207.6,96.0 211.5,98.1 215.4,98.1 219.3,103.9 223.2,105.5 227.1,101.8 231.3,96.8 235.2,93.5 239.1,92.7 243.0,92.7 246.9,91.9 250.8,91.9 254.7,93.1 258.6,93.9 262.5,99.3 266.7,110.1 270.6,116.3 274.5,123.7 278.4,131.1 282.3,138.6 286.2,141.1 290.1,141.1 294.0,137.3 298.3,131.1 302.2,124.5 306.1,118.3 310.0,116.7 313.9,109.2 317.8,102.2 321.7,89.4 325.6,86.1 329.8,79.5 333.7,76.6 337.6,83.2 341.5,90.6 345.4,101.0 349.3,105.9 353.2,109.6 357.1,108.8 361.0,105.9 365.2,105.5 369.1,105.9 373.0,105.5 376.9,102.6 380.8,101.8 384.7,96.4 388.6,93.1 392.5,80.7 396.8,72.0 400.7,63.8 404.6,61.7 408.5,63.3 412.4,67.1 416.3,67.1 420.2,64.6 424.1,67.5 428.0,67.9 432.2,63.8 436.1,55.9 440.0,52.6 443.9,53.0 447.8,54.7 451.7,60.9 455.6,68.7 459.5,78.6 463.7,83.6 467.6,87.3 471.5,89.4 475.4,88.1 479.3,86.9 483.2,87.3 487.1,85.3 491.0,86.1 494.9,87.3 499.2,86.5 503.1,88.1 507.0,92.7 510.9,96.8 514.8,96.8 518.7,96.8 522.6,97.7 526.5,99.7 530.7,105.1 534.6,107.2 538.5,101.8 542.4,98.1 546.3,87.3 550.2,82.8 554.1,72.4 558.0,72.9 561.9,74.1 566.1,72.4 570.0,71.2 573.9,77.8 577.8,81.1 581.7,88.6 585.6,95.6 589.5,98.5 593.4,97.2 597.7,89.8 601.6,84.4 605.5,83.6 609.4,85.7 613.3,88.6 617.2,91.0 621.1,96.4 625.0,99.3 628.9,103.9 633.1,108.4 637.0,117.1 640.9,121.2 644.8,126.2 648.7,135.7 652.6,138.2 656.5,140.6 660.4,141.1 664.6,148.5 668.5,159.7 672.4,165.4 676.3,168.3 680.2,172.9 684.1,177.4 688.0,182.8 691.9,185.3 695.8,191.1 700.1,194.8 704.0,197.7 707.9,199.3 711.8,202.2 715.7,203.5 719.6,203.1 723.5,202.6 727.4,203.5 731.6,204.7 735.5,205.5 739.4,205.5 743.3,205.1 747.2,205.5 751.1,211.3 755.0,216.3 758.9,215.0 762.8,211.3 767.0,205.1 770.9,196.9 774.8,187.8 778.7,178.7 782.6,171.6 786.5,157.6 790.4,148.9 794.3,141.5 798.6,130.3 802.5,126.6 806.4,113.8 810.3,103.4 814.2,96.4 818.1,89.4 822.0,82.4 825.9,82.4 830.1,85.7 834.0,91.9 837.9,98.5 841.8,109.2 845.7,116.7 849.6,121.2 853.5,122.9 857.4,123.3 861.3,121.2 865.5,117.1 869.4,115.4 873.3,118.3 877.2,118.7 881.1,112.9 885.0,113.8 888.9,111.3 892.8,117.1 897.1,123.7 901.0,126.6 904.9,126.2 908.8,124.5 912.7,125.8 916.6,126.6 920.5,129.9 924.4,133.2 928.3,135.3 932.5,141.5 936.4,148.5 940.3,153.5 944.2,161.7 948.1,165.0 952.0,172.9 955.9,179.9 959.8,186.5 964.0,189.0 967.9,195.6 971.8,198.5 975.7,202.6 979.6,204.3 983.5,203.5 987.4,202.2 991.3,202.2 992.0,220.0"/><polyline class="ligne" points="46.0,202.2 49.9,202.2 53.8,203.5 57.7,204.3 61.6,202.6 65.8,198.9 69.7,196.0 73.6,191.5 77.5,191.1 81.4,185.3 85.3,182.8 89.2,179.1 93.1,176.2 97.4,170.8 101.3,167.5 105.2,167.5 109.1,164.2 113.0,157.2 116.9,154.3 120.8,152.2 124.7,150.6 128.6,147.7 132.8,140.2 136.7,133.2 140.6,127.8 144.5,124.1 148.4,125.8 152.3,126.2 156.2,127.8 160.1,126.2 164.3,123.3 168.2,119.1 172.1,111.7 176.0,107.2 179.9,100.1 183.8,92.3 187.7,86.1 191.6,81.5 195.5,81.9 199.8,82.8 203.7,90.6 207.6,96.0 211.5,98.1 215.4,98.1 219.3,103.9 223.2,105.5 227.1,101.8 231.3,96.8 235.2,93.5 239.1,92.7 243.0,92.7 246.9,91.9 250.8,91.9 254.7,93.1 258.6,93.9 262.5,99.3 266.7,110.1 270.6,116.3 274.5,123.7 278.4,131.1 282.3,138.6 286.2,141.1 290.1,141.1 294.0,137.3 298.3,131.1 302.2,124.5 306.1,118.3 310.0,116.7 313.9,109.2 317.8,102.2 321.7,89.4 325.6,86.1 329.8,79.5 333.7,76.6 337.6,83.2 341.5,90.6 345.4,101.0 349.3,105.9 353.2,109.6 357.1,108.8 361.0,105.9 365.2,105.5 369.1,105.9 373.0,105.5 376.9,102.6 380.8,101.8 384.7,96.4 388.6,93.1 392.5,80.7 396.8,72.0 400.7,63.8 404.6,61.7 408.5,63.3 412.4,67.1 416.3,67.1 420.2,64.6 424.1,67.5 428.0,67.9 432.2,63.8 436.1,55.9 440.0,52.6 443.9,53.0 447.8,54.7 451.7,60.9 455.6,68.7 459.5,78.6 463.7,83.6 467.6,87.3 471.5,89.4 475.4,88.1 479.3,86.9 483.2,87.3 487.1,85.3 491.0,86.1 494.9,87.3 499.2,86.5 503.1,88.1 507.0,92.7 510.9,96.8 514.8,96.8 518.7,96.8 522.6,97.7 526.5,99.7 530.7,105.1 534.6,107.2 538.5,101.8 542.4,98.1 546.3,87.3 550.2,82.8 554.1,72.4 558.0,72.9 561.9,74.1 566.1,72.4 570.0,71.2 573.9,77.8 577.8,81.1 581.7,88.6 585.6,95.6 589.5,98.5 593.4,97.2 597.7,89.8 601.6,84.4 605.5,83.6 609.4,85.7 613.3,88.6 617.2,91.0 621.1,96.4 625.0,99.3 628.9,103.9 633.1,108.4 637.0,117.1 640.9,121.2 644.8,126.2 648.7,135.7 652.6,138.2 656.5,140.6 660.4,141.1 664.6,148.5 668.5,159.7 672.4,165.4 676.3,168.3 680.2,172.9 684.1,177.4 688.0,182.8 691.9,185.3 695.8,191.1 700.1,194.8 704.0,197.7 707.9,199.3 711.8,202.2 715.7,203.5 719.6,203.1 723.5,202.6 727.4,203.5 731.6,204.7 735.5,205.5 739.4,205.5 743.3,205.1 747.2,205.5 751.1,211.3 755.0,216.3 758.9,215.0 762.8,211.3 767.0,205.1 770.9,196.9 774.8,187.8 778.7,178.7 782.6,171.6 786.5,157.6 790.4,148.9 794.3,141.5 798.6,130.3 802.5,126.6 806.4,113.8 810.3,103.4 814.2,96.4 818.1,89.4 822.0,82.4 825.9,82.4 830.1,85.7 834.0,91.9 837.9,98.5 841.8,109.2 845.7,116.7 849.6,121.2 853.5,122.9 857.4,123.3 861.3,121.2 865.5,117.1 869.4,115.4 873.3,118.3 877.2,118.7 881.1,112.9 885.0,113.8 888.9,111.3 892.8,117.1 897.1,123.7 901.0,126.6 904.9,126.2 908.8,124.5 912.7,125.8 916.6,126.6 920.5,129.9 924.4,133.2 928.3,135.3 932.5,141.5 936.4,148.5 940.3,153.5 944.2,161.7 948.1,165.0 952.0,172.9 955.9,179.9 959.8,186.5 964.0,189.0 967.9,195.6 971.8,198.5 975.7,202.6 979.6,204.3 983.5,203.5 987.4,202.2 991.3,202.2"/><path class="rvt" d="M286.6 141.9V220.0"/><rect class="rv" x="282.1" y="215.5" width="9" height="9" transform="rotate(45 286.6 220.0)"/><path class="rvt" d="M757.9 216.7V220.0"/><rect class="rv" x="753.4" y="215.5" width="9" height="9" transform="rotate(45 757.9 220.0)"/><g class="wp"><path d="M192.3 74.1V81.1"/><circle cx="192.3" cy="65.1" r="9.5"/><text x="192.3" y="69.1">1</text></g><g class="wp"><path d="M257.3 84.5V91.5"/><circle cx="257.3" cy="75.5" r="9.5"/><text x="257.3" y="79.5">2</text></g><g class="wp"><path d="M286.6 134.9V141.9"/><circle cx="286.6" cy="125.9" r="9.5"/><text x="286.6" y="129.9">3</text></g><g class="wp"><path d="M332.1 70.8V77.8"/><circle cx="332.1" cy="61.8" r="9.5"/><text x="332.1" y="65.8">4</text></g><g class="wp"><path d="M439.4 45.6V52.6"/><circle cx="439.4" cy="36.6" r="9.5"/><text x="439.4" y="40.6">5</text></g><g class="wp"><path d="M553.1 66.3V73.3"/><circle cx="553.1" cy="57.3" r="9.5"/><text x="553.1" y="61.3">6</text></g><g class="wp"><path d="M592.1 91.9V98.9"/><circle cx="592.1" cy="82.9" r="9.5"/><text x="592.1" y="86.9">7</text></g><g class="wp"><path d="M757.9 209.7V216.7"/><circle cx="757.9" cy="200.7" r="9.5"/><text x="757.9" y="204.7">8</text></g><g class="wp"><path d="M826.2 75.8V82.8"/><circle cx="826.2" cy="66.8" r="9.5"/><text x="826.2" y="70.8">9</text></g><g class="wp"><path d="M888.0 104.7V111.7"/><circle cx="888.0" cy="95.7" r="9.5"/><text x="888.0" y="99.7">10</text></g><g class="wp"><path d="M907.5 97.5V124.5"/><circle cx="907.5" cy="88.5" r="9.5"/><text x="907.5" y="92.5">11</text></g><g class="wp"><path d="M917.2 120.0V127.0"/><circle cx="917.2" cy="111.0" r="9.5"/><text x="917.2" y="115.0">12</text></g></svg></div>
+  <ol class="pas"><li><b>Tour du Brotsch</b><span>km 4,5 · 536 m</span></li><li><b>Rocher du Brotsch</b><span>km 6,5 · 511 m</span></li><li><b>Schaeferplatz</b><span>km 7,4 · 389 m</span></li><li><b>Rocher du Hibou</b><span>km 8,8 · 544 m</span></li><li><b>Geissfels</b><span>km 12,1 · 605 m</span></li><li><b>Château d'Ochsenstein</b><span>km 15,6 · 555 m</span></li><li><b>Col du Krappenfels</b><span>km 16,8 · 493 m</span></li><li><b>Stambach</b><span>km 21,9 · 208 m</span></li><li><b>Tour du Brotsch, second passage</b><span>km 24,0 · 532 m</span></li><li><b>Château du Grand-Géroldseck</b><span>km 25,9 · 462 m</span></li><li><b>Tour du télégraphe Chappe</b><span>km 26,5 · 431 m</span></li><li><b>Château du Haut-Barr</b><span>km 26,8 · 425 m</span></li></ol>
+  <p class="src">Kilométrages et altitudes approximatifs, lus sur la trace officielle. <a href="https://www.trailduhautbarr.com/documents/traces/thb-2027-29km.gpx">Trace GPX officielle</a> · <a href="https://www.openrunner.com/route-details/23143531">Voir sur OpenRunner</a>.</p>
+ </div>
+</div></section>
+<section class="fiche" id="marche"><div class="w">
+ <div class="fh">
+  <div>
+   <p class="code">MNHB 7 · départ à 9 h 15</p>
+   <h2>La marche nordique</h2>
+   <div class="big"><div><b>7<small>km</small></b>distance</div><div><b>250<small>m</small></b>dénivelé positif</div><div><b>10<small>€</small></b>inscription</div></div>
+   <p>La nouveauté 2027, née de l'ouverture d'une section marche nordique au club. Environ 7 km qui empruntent en partie les sentiers du 13 km. Pas de chrono, pas d'arbitre : on marche avec ses bâtons, sans courir.</p>
+   <dl class="dl">
+    <dt>Ravitaillements</dt><dd>Aucun ravitaillement sur le parcours</dd>
+    <dt>Chrono</dt><dd>Non chronométrée</dd>
+    <dt>Âge</dt><dd>Pas de condition d'âge indiquée</dd>
+    <dt>Bâtons</dt><dd>Les vôtres, évidemment</dd>
+    <dt>Eau conseillée</dt><dd>0,5 litre</dd>
+    <dt>Places</dt><dd><span class="etat ok">Places disponibles</span></dd>
+   </dl>
+   <div class="acts"><a class="btn" href="https://in.sporkrono-inscriptions.fr/thb2027/">S'inscrire</a></div>
+  </div>
+  <div><div class="cadre"><svg class="carte " viewBox="335 223 221 294" role="img" aria-label="Tracé du parcours"><polyline class="tr t-marche" points="521,269.2 515.6,266.5 515.1,263.5 516.7,260.3 519.9,259.2 529,263.3 530.5,265.4 530.3,268.1 526,271.7 524.4,275.4 509.8,268.9 508.1,266.1 509.3,263.6 495.8,257.8 484.4,283.5 480.6,286.7 475.3,293.9 471.3,300.7 465.5,314.6 445.6,339.2 437.9,350.9 426,364.5 411.9,391.1 384.3,421.5 375.4,429.9 374.3,433.9 376.7,437.5 377.3,454 379.2,466.9 374,476.3 372.6,486 370.4,488.5 364.7,490.9 367,482 366.8,477.4 368.5,469.5 371.4,466.3 371.9,463.9 371.3,458.6 369.6,456 369.6,449.5 368.1,448.8 371,428.3 366.6,419.5 366.1,415.9 361.2,412.9 361.9,408.8 366.8,408.5 365.5,409.6 366.1,411.9 368.7,412.6 370,414.2 373.7,411.6 383.2,400.8 389.2,391.9 391.7,384.8 396.3,379.9 398.1,371.3 403.4,361.1 406.7,359.1 430.9,327.1 429.6,325.3 424.9,324.8 448.8,309.8 452.1,309.9 453.2,305 450.4,300 450.5,298 455.9,286.3 463.7,274.2 470.9,267.4 476.1,258 485,249 491.9,253 495.8,257.8 509.3,263.6 508.1,266.1 509.8,268.9 524.4,275.4 525.8,272 530.1,268.3 530.5,265.7 529.3,263.5 519.9,259.1 516.9,260.2 515.2,263.2 515.4,266.5 521,269.2"/><g class="wp"><circle cx="369.5" cy="452.4" r="4.7"/><text x="369.5" y="454.2" font-size="5.3">1</text></g><g class="wp"><circle cx="366.1" cy="411.9" r="4.7"/><text x="366.1" y="413.7" font-size="5.3">2</text></g><g class="wp"><circle cx="399.7" cy="369.1" r="4.7"/><text x="399.7" y="370.9" font-size="5.3">3</text></g><g class="wp"><circle cx="417.2" cy="344.4" r="4.7"/><text x="417.2" y="346.2" font-size="5.3">4</text></g><g class="sta"><circle cx="521.0" cy="269.2" r="5.9"/><circle cx="521.0" cy="269.2" r="2.4"/></g><g class="ech"><path d="M442 503h100"/><text x="542" y="495" font-size="5.9" text-anchor="end">1 km</text></g></svg><ul class="leg"><li><i class="dp"></i>Départ et arrivée</li><li><i class="pt"></i>Points de passage</li></ul></div></div>
+ </div>
+ <div class="prf">
+  <h3>Profil et points de passage</h3>
+  <div class="pscroll"><svg class="profil" viewBox="0 0 1000 250" role="img" aria-label="Profil altimétrique"><path class="gr" d="M46 220.0H992"/><text class="ax" x="40" y="224.0" text-anchor="end">200 m</text><path class="gr" d="M46 158.0H992"/><text class="ax" x="40" y="162.0" text-anchor="end">300 m</text><path class="gr" d="M46 96.0H992"/><text class="ax" x="40" y="100.0" text-anchor="end">400 m</text><path class="gr" d="M46 34.0H992"/><text class="ax" x="40" y="38.0" text-anchor="end">500 m</text><text class="ax" x="46.0" y="242" text-anchor="middle">0 km</text><text class="ax" x="167.3" y="242" text-anchor="middle">1 km</text><text class="ax" x="288.6" y="242" text-anchor="middle">2 km</text><text class="ax" x="409.8" y="242" text-anchor="middle">3 km</text><text class="ax" x="531.1" y="242" text-anchor="middle">4 km</text><text class="ax" x="652.4" y="242" text-anchor="middle">5 km</text><text class="ax" x="773.7" y="242" text-anchor="middle">6 km</text><text class="ax" x="895.0" y="242" text-anchor="middle">7 km</text><polygon class="aire" points="46.0,220.0 46.0,193.3 50.9,192.7 54.5,192.7 59.3,192.7 64.2,194.0 67.8,194.0 72.7,194.6 77.5,194.6 81.2,195.2 86.0,195.8 90.9,195.2 94.5,194.0 99.4,194.0 104.2,192.7 107.9,192.7 112.7,191.5 117.6,190.2 121.2,187.1 126.0,185.3 130.9,185.3 134.5,183.4 139.4,180.9 144.2,179.1 147.9,177.2 152.7,177.2 157.6,176.0 162.4,176.0 166.1,174.1 170.9,174.1 175.8,172.3 179.4,169.8 184.3,169.8 189.1,167.3 192.8,167.3 197.6,164.2 202.5,164.2 206.1,161.7 210.9,161.7 215.8,159.2 219.4,156.8 224.3,154.3 229.1,154.3 232.8,151.8 237.6,151.8 242.5,148.7 246.1,148.7 251.0,146.2 255.8,143.7 259.5,143.7 264.3,140.6 269.2,140.6 272.8,138.2 277.6,138.2 282.5,136.3 286.1,134.4 291.0,132.6 295.8,131.3 299.5,131.3 304.3,130.1 309.2,130.1 312.8,128.2 317.7,127.0 322.5,127.0 326.2,125.8 331.0,123.3 335.9,123.3 339.5,120.2 344.4,117.1 349.2,117.1 352.8,112.7 357.7,112.7 362.5,107.2 367.4,107.2 371.0,102.8 375.9,102.8 380.7,97.2 384.4,97.2 389.2,86.1 394.1,86.1 397.7,82.4 402.6,79.3 407.4,77.4 411.1,76.8 415.9,77.4 420.8,78.0 424.4,78.0 429.3,79.3 434.1,80.5 437.7,80.5 442.6,81.1 447.4,82.4 451.1,82.4 455.9,83.0 460.8,83.0 464.4,83.0 469.3,82.4 474.1,81.7 477.8,81.1 482.6,79.3 487.5,78.0 491.1,77.4 496.0,75.5 500.8,74.3 504.4,71.2 509.3,68.7 514.1,65.6 517.8,62.5 522.6,59.4 527.5,58.2 531.1,57.6 536.0,58.8 540.8,62.5 544.5,68.7 549.3,70.0 554.2,71.2 557.8,72.4 562.7,73.1 567.5,73.1 572.4,73.1 576.0,73.1 580.9,73.7 585.7,73.7 589.3,73.7 594.2,73.7 599.0,73.1 602.7,72.4 607.5,72.4 612.4,72.4 616.0,71.8 620.9,71.8 625.7,71.8 629.4,71.8 634.2,72.4 639.1,73.7 642.7,74.9 647.6,76.2 652.4,78.0 656.0,79.3 660.9,79.3 665.8,78.6 669.4,78.6 674.2,76.2 679.1,74.9 682.7,74.9 687.6,74.9 692.4,74.9 696.1,75.5 700.9,75.5 705.8,76.2 709.4,76.2 714.3,76.8 719.1,78.6 722.8,81.1 727.6,84.2 732.5,84.2 736.1,86.7 740.9,89.8 745.8,91.7 749.4,92.3 754.3,92.9 759.1,93.5 762.8,93.5 767.6,94.8 772.5,97.2 776.1,99.7 781.0,104.1 785.8,109.0 790.7,114.0 794.3,121.4 799.2,123.9 804.0,127.6 807.7,130.1 812.5,133.8 817.4,138.2 821.0,138.2 825.8,142.5 830.7,142.5 834.3,146.8 839.2,146.8 844.0,151.2 847.7,155.5 852.5,155.5 857.4,159.2 861.0,163.6 865.9,163.6 870.7,166.7 874.4,166.7 879.2,172.9 884.1,172.9 887.7,175.4 892.5,177.8 897.4,180.3 901.0,182.8 905.9,185.3 910.7,185.3 914.4,187.1 919.2,190.2 924.1,191.5 927.7,192.7 932.6,192.7 937.4,194.0 941.1,194.0 945.9,195.2 950.8,195.8 954.4,195.8 959.3,194.6 964.1,194.0 967.7,192.7 972.6,192.7 977.4,192.7 981.1,193.3 985.9,193.3 990.8,194.0 992.0,220.0"/><polyline class="ligne" points="46.0,193.3 50.9,192.7 54.5,192.7 59.3,192.7 64.2,194.0 67.8,194.0 72.7,194.6 77.5,194.6 81.2,195.2 86.0,195.8 90.9,195.2 94.5,194.0 99.4,194.0 104.2,192.7 107.9,192.7 112.7,191.5 117.6,190.2 121.2,187.1 126.0,185.3 130.9,185.3 134.5,183.4 139.4,180.9 144.2,179.1 147.9,177.2 152.7,177.2 157.6,176.0 162.4,176.0 166.1,174.1 170.9,174.1 175.8,172.3 179.4,169.8 184.3,169.8 189.1,167.3 192.8,167.3 197.6,164.2 202.5,164.2 206.1,161.7 210.9,161.7 215.8,159.2 219.4,156.8 224.3,154.3 229.1,154.3 232.8,151.8 237.6,151.8 242.5,148.7 246.1,148.7 251.0,146.2 255.8,143.7 259.5,143.7 264.3,140.6 269.2,140.6 272.8,138.2 277.6,138.2 282.5,136.3 286.1,134.4 291.0,132.6 295.8,131.3 299.5,131.3 304.3,130.1 309.2,130.1 312.8,128.2 317.7,127.0 322.5,127.0 326.2,125.8 331.0,123.3 335.9,123.3 339.5,120.2 344.4,117.1 349.2,117.1 352.8,112.7 357.7,112.7 362.5,107.2 367.4,107.2 371.0,102.8 375.9,102.8 380.7,97.2 384.4,97.2 389.2,86.1 394.1,86.1 397.7,82.4 402.6,79.3 407.4,77.4 411.1,76.8 415.9,77.4 420.8,78.0 424.4,78.0 429.3,79.3 434.1,80.5 437.7,80.5 442.6,81.1 447.4,82.4 451.1,82.4 455.9,83.0 460.8,83.0 464.4,83.0 469.3,82.4 474.1,81.7 477.8,81.1 482.6,79.3 487.5,78.0 491.1,77.4 496.0,75.5 500.8,74.3 504.4,71.2 509.3,68.7 514.1,65.6 517.8,62.5 522.6,59.4 527.5,58.2 531.1,57.6 536.0,58.8 540.8,62.5 544.5,68.7 549.3,70.0 554.2,71.2 557.8,72.4 562.7,73.1 567.5,73.1 572.4,73.1 576.0,73.1 580.9,73.7 585.7,73.7 589.3,73.7 594.2,73.7 599.0,73.1 602.7,72.4 607.5,72.4 612.4,72.4 616.0,71.8 620.9,71.8 625.7,71.8 629.4,71.8 634.2,72.4 639.1,73.7 642.7,74.9 647.6,76.2 652.4,78.0 656.0,79.3 660.9,79.3 665.8,78.6 669.4,78.6 674.2,76.2 679.1,74.9 682.7,74.9 687.6,74.9 692.4,74.9 696.1,75.5 700.9,75.5 705.8,76.2 709.4,76.2 714.3,76.8 719.1,78.6 722.8,81.1 727.6,84.2 732.5,84.2 736.1,86.7 740.9,89.8 745.8,91.7 749.4,92.3 754.3,92.9 759.1,93.5 762.8,93.5 767.6,94.8 772.5,97.2 776.1,99.7 781.0,104.1 785.8,109.0 790.7,114.0 794.3,121.4 799.2,123.9 804.0,127.6 807.7,130.1 812.5,133.8 817.4,138.2 821.0,138.2 825.8,142.5 830.7,142.5 834.3,146.8 839.2,146.8 844.0,151.2 847.7,155.5 852.5,155.5 857.4,159.2 861.0,163.6 865.9,163.6 870.7,166.7 874.4,166.7 879.2,172.9 884.1,172.9 887.7,175.4 892.5,177.8 897.4,180.3 901.0,182.8 905.9,185.3 910.7,185.3 914.4,187.1 919.2,190.2 924.1,191.5 927.7,192.7 932.6,192.7 937.4,194.0 941.1,194.0 945.9,195.2 950.8,195.8 954.4,195.8 959.3,194.6 964.1,194.0 967.7,192.7 972.6,192.7 977.4,192.7 981.1,193.3 985.9,193.3 990.8,194.0"/><g class="wp"><path d="M531.1 50.6V57.6"/><circle cx="531.1" cy="41.6" r="9.5"/><text x="531.1" y="45.6">1</text></g><g class="wp"><path d="M603.9 65.4V72.4"/><circle cx="603.9" cy="56.4" r="9.5"/><text x="603.9" y="60.4">2</text></g><g class="wp"><path d="M676.7 67.3V74.3"/><circle cx="676.7" cy="58.3" r="9.5"/><text x="676.7" y="62.3">3</text></g><g class="wp"><path d="M713.1 69.8V76.8"/><circle cx="713.1" cy="60.8" r="9.5"/><text x="713.1" y="64.8">4</text></g></svg></div>
+  <ol class="pas"><li><b>Château du Petit-Géroldseck</b><span>km 4,0 · 462 m</span></li><li><b>Château du Grand-Géroldseck</b><span>km 4,6 · 438 m</span></li><li><b>Tour du télégraphe Chappe</b><span>km 5,2 · 435 m</span></li><li><b>Château du Haut-Barr</b><span>km 5,5 · 431 m</span></li></ol>
+  <p class="src">Kilométrages et altitudes approximatifs, lus sur la trace officielle. <a href="https://www.trailduhautbarr.com/documents/traces/thb-2027-marche.gpx">Trace GPX officielle</a>.</p>
+ </div>
+</div></section>
+<section class="fiche" id="thb13"><div class="w">
+ <div class="fh">
+  <div>
+   <p class="code">THB 13 · départ à 10 h 30</p>
+   <h2>Le trail sprint</h2>
+   <div class="big"><div><b>13,5<small>km</small></b>distance</div><div><b>450<small>m</small></b>dénivelé positif</div><div><b>16<small>€</small></b>inscription</div></div>
+   <p>Le format pour découvrir : la montée à la tour du Brotsch, le rocher du Brotsch, puis le retour par les deux Géroldseck, la tour du télégraphe Chappe et le château du Haut-Barr.</p>
+   <dl class="dl">
+    <dt>Ravitaillements</dt><dd>Un : km 7 (Schaeferplatz)</dd>
+    <dt>Barrières</dt><dd>Arrivée à 16 h 00 au plus tard</dd>
+    <dt>Âge</dt><dd>Né(e)s jusqu'en 2009 (à partir de juniors)</dd>
+    <dt>Bâtons</dt><dd>Interdits</dd>
+    <dt>Eau conseillée</dt><dd>0,5 litre</dd>
+    <dt>Places</dt><dd><span class="etat">Complet</span> · liste d'attente ouverte sur Sporkrono</dd>
+   </dl>
+   <div class="acts"><a class="btn" href="https://in.sporkrono-inscriptions.fr/thb2027/">Rejoindre la liste d'attente</a></div>
+  </div>
+  <div><div class="cadre"><svg class="carte " viewBox="233 223 323 458" role="img" aria-label="Tracé du parcours"><polyline class="tr t-13km" points="521,269.2 515.6,266.5 515.1,263.5 516.7,260.3 519.9,259.2 529,263.3 530.5,265.4 530.3,268.1 526,271.7 524.7,275.2 509.9,268.8 508.2,266 509.3,263.6 495.8,257.7 484.4,283.5 480.6,286.6 475.3,293.8 471.3,300.6 465.6,314.5 445.7,339.2 437.9,350.9 426.1,364.5 411.9,391 384.4,421.4 375.5,429.8 374.3,433.9 376.6,436.5 377.4,453.9 379.5,464.2 379.2,466.8 374,476.3 372.6,486 370.4,488.5 365.4,490.2 363.8,491.8 365.1,500.4 364.3,501.4 359.3,502.3 356.2,505.3 345.8,524.7 340.4,531.1 337.3,538 335.4,536 334.7,538.4 333.3,537.2 332.4,538.3 326.5,539.7 323.4,538.6 323.4,540.9 321,541 314.9,544.3 318,542.3 316.5,538.1 308.9,527.7 306.5,514.9 301.6,509.7 296.8,509.5 280.9,517.9 266.8,521.6 264.1,521.2 264.1,520 259.3,523.7 261.3,530.5 268.4,536.6 273,534.4 276.3,534.8 291.8,543 306.2,564.3 320.6,579.6 324,587.3 322.8,587.9 319.3,579.7 318.8,585.3 320,588.4 324.1,592.8 327.5,600.7 332.5,605.2 335.7,614.8 336.8,621.9 335.1,635.4 333,639.1 333.8,648.8 333.5,649.8 327.7,646.9 327.9,655.1 333.5,649.8 335.6,649.8 348,639.6 350.8,634.9 352,622.1 347.9,607.5 345,588.5 345.5,572.7 351.1,545.7 365.2,524 369.5,510.4 367.7,497.9 364.8,490.8 368.5,469.5 371.5,466.3 372,463.8 371.3,458.5 369.5,454.7 369.8,449.8 368.2,448.8 369.3,435.7 371.1,428.3 366.8,420.6 366.5,416.5 361.3,412.8 361.6,409.4 363.2,408.4 367,408.6 365.6,409.6 366,412 368.6,412.3 370.3,413.9 374.5,410.7 383.2,400.8 389.3,391.9 391.2,385.6 396.3,379.8 398.4,370.6 403.4,361 406.8,359.1 431,327 429.6,325.4 424.5,324.7 447.6,310.5 452.3,309.3 453.2,305 451,301.3 450.5,298 455.9,286.2 463.8,274.1 470.9,267.4 476.1,258 485,249 491.9,253 495.8,257.7 509.3,263.6 508.2,266 509.9,268.8 524.7,275.2 525.8,272 530.1,268.3 530.5,265.7 529.3,263.5 519.9,259.1 516.9,260.2 515.2,263.2 515.4,266.5 520.9,269.3"/><rect class="rv" x="323.0" y="649.6" width="9.2" height="9.2" transform="rotate(45 327.6 654.2)"/><g class="wp"><circle cx="314.9" cy="544.3" r="7.4"/><text x="314.9" y="547.1" font-size="8.3">1</text></g><g class="wp"><circle cx="318.7" cy="580.2" r="7.4"/><text x="318.7" y="583.0" font-size="8.3">2</text></g><g class="wp"><circle cx="327.6" cy="654.2" r="7.4"/><text x="327.6" y="657.0" font-size="8.3">3</text></g><g class="wp"><circle cx="371.3" cy="458.5" r="7.4"/><text x="371.3" y="461.3" font-size="8.3">4</text></g><g class="wp"><circle cx="368.7" cy="412.4" r="7.4"/><text x="368.7" y="415.2" font-size="8.3">5</text></g><g class="wp"><circle cx="400.5" cy="366.3" r="7.4"/><text x="400.5" y="369.1" font-size="8.3">6</text></g><g class="wp"><circle cx="418.9" cy="342.5" r="7.4"/><text x="418.9" y="345.3" font-size="8.3">7</text></g><g class="sta"><circle cx="521.0" cy="269.2" r="9.2"/><circle cx="521.0" cy="269.2" r="3.7"/></g><g class="ech"><path d="M442 667h100"/><text x="542" y="659" font-size="9.2" text-anchor="end">1 km</text></g></svg><ul class="leg"><li><i class="dp"></i>Départ et arrivée</li><li><i class="pt"></i>Points de passage</li><li><i class="rav"></i>Ravitaillements</li></ul></div></div>
+ </div>
+ <div class="prf">
+  <h3>Profil et points de passage</h3>
+  <div class="pscroll"><svg class="profil" viewBox="0 0 1000 250" role="img" aria-label="Profil altimétrique"><path class="gr" d="M46 220.0H992"/><text class="ax" x="40" y="224.0" text-anchor="end">200 m</text><path class="gr" d="M46 166.9H992"/><text class="ax" x="40" y="170.9" text-anchor="end">300 m</text><path class="gr" d="M46 113.7H992"/><text class="ax" x="40" y="117.7" text-anchor="end">400 m</text><path class="gr" d="M46 60.6H992"/><text class="ax" x="40" y="64.6" text-anchor="end">500 m</text><text class="ax" x="46.0" y="242" text-anchor="middle">0 km</text><text class="ax" x="396.4" y="242" text-anchor="middle">5 km</text><text class="ax" x="746.7" y="242" text-anchor="middle">10 km</text><polygon class="aire" points="46.0,220.0 46.0,197.1 50.2,197.1 53.7,197.1 57.9,197.7 61.4,198.7 65.6,199.3 69.8,199.8 73.3,199.3 77.5,198.2 81.0,197.1 85.2,195.0 89.4,192.9 92.9,190.8 97.2,189.2 100.7,184.9 104.9,183.9 109.1,183.3 112.6,182.8 116.8,181.7 121.0,178.5 124.5,175.4 128.7,172.2 132.2,172.2 136.4,169.5 140.6,167.4 144.1,165.8 148.3,163.7 151.8,161.0 156.0,156.8 160.2,156.8 163.7,156.8 167.9,152.5 171.4,152.5 175.6,148.3 179.8,148.3 183.3,144.5 187.5,141.9 191.1,139.2 195.3,137.1 199.5,135.5 203.0,134.4 207.2,132.8 210.7,130.7 214.9,130.7 219.1,127.0 222.6,127.0 226.8,122.7 230.3,122.7 234.5,117.4 238.7,113.2 242.2,104.1 246.4,101.5 250.6,101.5 254.1,97.2 258.3,96.7 261.8,97.2 266.0,98.8 270.2,98.8 273.7,99.4 277.9,100.4 281.4,101.5 285.7,101.0 289.9,99.4 293.4,98.3 297.6,96.7 301.1,95.6 305.3,94.1 309.5,90.3 313.0,82.9 317.2,80.8 320.7,78.1 324.9,74.9 329.1,72.8 332.6,69.1 336.8,63.8 340.3,57.9 344.5,54.2 348.7,49.9 352.2,47.3 356.4,43.6 359.9,42.0 364.1,42.5 368.3,42.5 371.8,42.5 376.0,43.6 380.3,46.8 383.8,52.1 388.0,55.3 391.5,59.0 395.7,60.6 399.9,60.6 403.4,63.2 407.6,63.2 411.1,63.2 415.3,65.4 419.5,70.7 423.0,72.8 427.2,72.8 430.7,71.7 434.9,70.7 439.1,65.4 442.6,62.2 446.8,60.6 450.3,58.4 454.5,57.4 458.7,56.3 462.2,56.3 466.4,56.3 469.9,56.3 474.2,55.3 478.4,55.3 481.9,55.3 486.1,55.3 489.6,55.8 493.8,57.9 498.0,55.3 501.5,55.8 505.7,60.0 509.9,61.6 513.4,66.4 517.6,71.7 521.1,78.6 525.3,81.3 529.5,84.0 533.0,90.9 537.2,94.1 540.7,97.8 544.9,104.1 549.1,107.9 552.6,112.1 556.8,114.8 560.3,116.9 564.5,119.0 568.8,117.4 572.3,114.2 576.5,113.2 580.0,112.1 584.2,110.0 588.4,109.5 591.9,107.3 596.1,106.8 599.6,104.7 603.8,102.6 608.0,99.4 611.5,96.2 615.7,96.2 619.2,93.0 623.4,93.0 627.6,89.8 631.1,87.7 635.3,85.5 639.5,85.5 643.0,84.5 647.2,84.0 650.7,84.0 654.9,84.5 659.1,85.5 662.7,87.1 666.9,88.7 670.4,90.9 674.6,93.0 678.8,94.6 682.3,96.7 686.5,96.7 690.0,97.2 694.2,96.7 698.4,96.2 701.9,95.1 706.1,94.1 709.6,91.4 713.8,88.7 718.0,86.6 721.5,85.0 725.7,85.5 729.2,87.1 733.4,89.3 737.6,90.9 741.1,90.9 745.3,88.2 748.8,83.4 753.0,83.4 757.3,85.0 760.8,82.4 765.0,80.8 768.5,80.2 772.7,83.4 776.9,87.7 780.4,91.4 784.6,95.6 788.8,98.8 792.3,99.9 796.5,100.4 800.0,99.4 804.2,98.3 808.4,97.2 811.9,97.2 816.1,98.3 819.6,98.8 823.8,99.4 828.0,99.9 831.5,102.0 835.7,104.1 839.2,105.7 843.4,108.4 847.6,108.9 851.2,109.5 855.4,113.2 858.9,114.8 863.1,121.2 867.3,124.9 870.8,129.1 875.0,133.4 878.5,135.0 882.7,141.3 886.9,145.1 890.4,145.1 894.6,149.3 898.1,153.6 902.3,159.4 906.5,162.6 910.0,165.8 914.2,168.5 918.4,174.8 921.9,177.0 926.1,179.1 929.6,180.1 933.8,184.4 938.0,188.6 941.5,190.8 945.8,190.8 949.3,195.0 953.5,197.1 957.7,198.2 961.2,199.3 965.4,199.8 968.9,199.3 973.1,198.7 977.3,197.7 980.8,197.1 985.0,197.1 988.5,197.1 992.0,220.0"/><polyline class="ligne" points="46.0,197.1 50.2,197.1 53.7,197.1 57.9,197.7 61.4,198.7 65.6,199.3 69.8,199.8 73.3,199.3 77.5,198.2 81.0,197.1 85.2,195.0 89.4,192.9 92.9,190.8 97.2,189.2 100.7,184.9 104.9,183.9 109.1,183.3 112.6,182.8 116.8,181.7 121.0,178.5 124.5,175.4 128.7,172.2 132.2,172.2 136.4,169.5 140.6,167.4 144.1,165.8 148.3,163.7 151.8,161.0 156.0,156.8 160.2,156.8 163.7,156.8 167.9,152.5 171.4,152.5 175.6,148.3 179.8,148.3 183.3,144.5 187.5,141.9 191.1,139.2 195.3,137.1 199.5,135.5 203.0,134.4 207.2,132.8 210.7,130.7 214.9,130.7 219.1,127.0 222.6,127.0 226.8,122.7 230.3,122.7 234.5,117.4 238.7,113.2 242.2,104.1 246.4,101.5 250.6,101.5 254.1,97.2 258.3,96.7 261.8,97.2 266.0,98.8 270.2,98.8 273.7,99.4 277.9,100.4 281.4,101.5 285.7,101.0 289.9,99.4 293.4,98.3 297.6,96.7 301.1,95.6 305.3,94.1 309.5,90.3 313.0,82.9 317.2,80.8 320.7,78.1 324.9,74.9 329.1,72.8 332.6,69.1 336.8,63.8 340.3,57.9 344.5,54.2 348.7,49.9 352.2,47.3 356.4,43.6 359.9,42.0 364.1,42.5 368.3,42.5 371.8,42.5 376.0,43.6 380.3,46.8 383.8,52.1 388.0,55.3 391.5,59.0 395.7,60.6 399.9,60.6 403.4,63.2 407.6,63.2 411.1,63.2 415.3,65.4 419.5,70.7 423.0,72.8 427.2,72.8 430.7,71.7 434.9,70.7 439.1,65.4 442.6,62.2 446.8,60.6 450.3,58.4 454.5,57.4 458.7,56.3 462.2,56.3 466.4,56.3 469.9,56.3 474.2,55.3 478.4,55.3 481.9,55.3 486.1,55.3 489.6,55.8 493.8,57.9 498.0,55.3 501.5,55.8 505.7,60.0 509.9,61.6 513.4,66.4 517.6,71.7 521.1,78.6 525.3,81.3 529.5,84.0 533.0,90.9 537.2,94.1 540.7,97.8 544.9,104.1 549.1,107.9 552.6,112.1 556.8,114.8 560.3,116.9 564.5,119.0 568.8,117.4 572.3,114.2 576.5,113.2 580.0,112.1 584.2,110.0 588.4,109.5 591.9,107.3 596.1,106.8 599.6,104.7 603.8,102.6 608.0,99.4 611.5,96.2 615.7,96.2 619.2,93.0 623.4,93.0 627.6,89.8 631.1,87.7 635.3,85.5 639.5,85.5 643.0,84.5 647.2,84.0 650.7,84.0 654.9,84.5 659.1,85.5 662.7,87.1 666.9,88.7 670.4,90.9 674.6,93.0 678.8,94.6 682.3,96.7 686.5,96.7 690.0,97.2 694.2,96.7 698.4,96.2 701.9,95.1 706.1,94.1 709.6,91.4 713.8,88.7 718.0,86.6 721.5,85.0 725.7,85.5 729.2,87.1 733.4,89.3 737.6,90.9 741.1,90.9 745.3,88.2 748.8,83.4 753.0,83.4 757.3,85.0 760.8,82.4 765.0,80.8 768.5,80.2 772.7,83.4 776.9,87.7 780.4,91.4 784.6,95.6 788.8,98.8 792.3,99.9 796.5,100.4 800.0,99.4 804.2,98.3 808.4,97.2 811.9,97.2 816.1,98.3 819.6,98.8 823.8,99.4 828.0,99.9 831.5,102.0 835.7,104.1 839.2,105.7 843.4,108.4 847.6,108.9 851.2,109.5 855.4,113.2 858.9,114.8 863.1,121.2 867.3,124.9 870.8,129.1 875.0,133.4 878.5,135.0 882.7,141.3 886.9,145.1 890.4,145.1 894.6,149.3 898.1,153.6 902.3,159.4 906.5,162.6 910.0,165.8 914.2,168.5 918.4,174.8 921.9,177.0 926.1,179.1 929.6,180.1 933.8,184.4 938.0,188.6 941.5,190.8 945.8,190.8 949.3,195.0 953.5,197.1 957.7,198.2 961.2,199.3 965.4,199.8 968.9,199.3 973.1,198.7 977.3,197.7 980.8,197.1 985.0,197.1 988.5,197.1"/><path class="rvt" d="M564.5 119.6V220.0"/><rect class="rv" x="560.0" y="215.5" width="9" height="9" transform="rotate(45 564.5 220.0)"/><g class="wp"><path d="M361.3 34.4V41.4"/><circle cx="361.3" cy="25.4" r="9.5"/><text x="361.3" y="29.4">1</text></g><g class="wp"><path d="M501.5 47.7V54.7"/><circle cx="501.5" cy="38.7" r="9.5"/><text x="501.5" y="42.7">2</text></g><g class="wp"><path d="M564.5 112.6V119.6"/><circle cx="564.5" cy="103.6" r="9.5"/><text x="564.5" y="107.6">3</text></g><g class="wp"><path d="M718.7 79.1V86.1"/><circle cx="718.7" cy="70.1" r="9.5"/><text x="718.7" y="74.1">4</text></g><g class="wp"><path d="M767.8 73.2V80.2"/><circle cx="767.8" cy="64.2" r="9.5"/><text x="767.8" y="68.2">5</text></g><g class="wp"><path d="M809.8 90.2V97.2"/><circle cx="809.8" cy="81.2" r="9.5"/><text x="809.8" y="85.2">6</text></g><g class="wp"><path d="M830.8 93.4V100.4"/><circle cx="830.8" cy="84.4" r="9.5"/><text x="830.8" y="88.4">7</text></g></svg></div>
+  <ol class="pas"><li><b>Tour du Brotsch</b><span>km 4,5 · 536 m</span></li><li><b>Rocher du Brotsch</b><span>km 6,5 · 511 m</span></li><li><b>Schaeferplatz</b><span>km 7,4 · 389 m</span></li><li><b>Château du Petit-Géroldseck</b><span>km 9,6 · 452 m</span></li><li><b>Château du Grand-Géroldseck</b><span>km 10,3 · 463 m</span></li><li><b>Tour du télégraphe Chappe</b><span>km 10,9 · 431 m</span></li><li><b>Château du Haut-Barr</b><span>km 11,2 · 425 m</span></li></ol>
+  <p class="src">Kilométrages et altitudes approximatifs, lus sur la trace officielle. <a href="https://www.trailduhautbarr.com/documents/traces/thb-2027-13km.gpx">Trace GPX officielle</a> · <a href="https://www.openrunner.com/route-details/23143548">Voir sur OpenRunner</a>.</p>
+ </div>
+</div></section>
+<section class="sec"><div class="w">
+ <div class="note"><b>Des tracés qui peuvent bouger</b>Le kilométrage et le dénivelé sont donnés à titre indicatif. L'organisation se réserve le droit de modifier les tracés selon la météo ou les autorisations officielles. Les bâtons sont interdits sur le 13 km, autorisés sur les autres formats.</div>
+</div></section>
+</main>
+<footer><div class="w">
+ <div class="fg">
+  <div><img src="logo-thb.png" alt="Trail du Haut-Barr" width="170" height="105"><p>8e édition, dimanche 7 mars 2027.<br>Stade du Haut-Barr, rue Jean de Manderscheid, 67700 Saverne.</p><p>Organisé par Les Trailers de la Rose, avec la Ville de Saverne.</p></div>
+  <div><h3>Le trail</h3><ul><li><a href="courses.html">Les courses et les parcours</a></li><li><a href="infos.html">Infos pratiques</a></li><li><a href="https://www.trailduhautbarr.com/documents/reglement-trail-du-haut-barr.pdf">Règlement 2027 (PDF)</a></li><li><a href="https://in.sporkrono-inscriptions.fr/thb2027/">Inscriptions sur Sporkrono</a></li><li><a href="https://sporkrono.fr/courses/2189792184/trail-du-haut-barr/">Résultats des éditions passées</a></li><li><a href="mailto:trailers.rose@gmail.com">trailers.rose@gmail.com</a></li></ul></div>
+  <div><h3>À propos de cette page</h3><p class="small">Maquette proposée par EventLyx. Informations relevées le 21 décembre 2026 sur le site et le règlement 2027 du trail, la page d'inscription Sporkrono et les pages des Trailers de la Rose. Les lieux traversés sont lus sur la trace officielle.</p>
+  <p class="small">Photos : Trail du Haut-Barr et Les Trailers de la Rose. Château du Haut-Barr : Adrian Farwell, CC BY 3.0, via Wikimedia Commons. Noms de lieux : © contributeurs OpenStreetMap.</p></div>
+ </div>
+ <div class="bas small"><span>Trail du Haut-Barr · Les Trailers de la Rose, Saverne</span><span>Maquette EventLyx, non officielle</span></div>
+</div></footer>
+
+<div class="tz" id="tz"><b>Une question sur le trail ?</b><span>Réponse en quelques secondes</span><button type="button" id="tzX" aria-label="Masquer ce message">×</button></div>
+<button class="cb" id="chatB" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ouvrir l'assistant">
+ <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5-.2 1.2-.8 2.4-1.7 3.4 2 0 3.8-.7 5.2-1.8.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3zM7.5 13a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+ <svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<section class="cw" id="chat" role="dialog" aria-label="Assistant">
+ <header>
+  <div class="av" aria-hidden="true">THB</div>
+  <div><small>Dimanche 7 mars 2027</small><b>Trail du Haut-Barr</b><em>Assistant de démonstration</em></div>
+  <button type="button" id="chatR" aria-label="Recommencer la conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7"/><path d="M4 4v4h4"/></svg></button>
+  <button type="button" id="chatX" aria-label="Réduire l'assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ </header>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form id="chatF"><input id="chatI" type="text" autocomplete="off" placeholder="Posez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5l19-8.5L3 3.5v6.5l12 2-12 2z"/></svg></button></form>
+ <p class="note">Démonstration EventLyx : réponses tirées des informations de cette page.</p>
+</section>
+<script>
+{
+ const R=[[["tarif", "prix", "cout", "€", "euro", "payer", "combien"], "Tarifs 2027 : 52 km : 42 € · 29 km : 26 € · 13 km : 16 € · marche nordique : 10 €. Ils comprennent les frais d'inscription en ligne et 1 € solidaire reversé au projet « En selle pour elles » de l'association Raid2Vous."], [["annul", "rembours", "transfer", "revend", "ceder", "echang"], "Annulation ou transfert de dossard possibles jusqu'au dimanche précédant la course, depuis votre dossier Sporkrono, sans justificatif. En cas d'annulation, l'inscription est remboursée, hors 1 € de don et frais d'inscription en ligne."], [["complet", "attente", "place", "reste", "dispo"], "Au 21 décembre 2026 : le 29 km et le 13 km sont complets, avec une liste d'attente ouverte sur Sporkrono. Il reste des places sur le 52 km et sur la marche nordique. Jauges : 500 places par course, 100 pour la marche."], [["sur place", "jour j", "dernier moment"], "Sauf annonce contraire sur les réseaux sociaux la semaine précédant l'épreuve, il n'y a pas d'inscription sur place. Les inscriptions en ligne ferment le mercredi 3 mars 2027 à 23 h 59."], [["inscri", "sporkrono", "engag"], "Les inscriptions se font en ligne sur Sporkrono, jusqu'au mercredi 3 mars 2027 à 23 h 59. Au 21 décembre 2026 : places disponibles sur le 52 km et la marche nordique ; 29 km et 13 km complets, avec liste d'attente."], [["retrait", "dossard"], "Les dossards se retirent en personne au stade du Haut-Barr, rue Jean de Manderscheid à Saverne, le dimanche matin à partir de 6 h 00 et jusqu'à 30 minutes avant le départ de votre épreuve."], [["barriere", "limite", "elimin", "dnf", "delai"], "Barrières horaires : 52 km : km 22 à 10 h 30 et km 44 à 14 h 30 · 29 km : km 22 à 13 h 00 · toutes épreuves : arrivée au plus tard à 16 h 00."], [["ravit", "manger", "gobelet", "eco-cup", "ecocup"], "Ravitaillements : 52 km : km 22, km 36 (Herrgott) et km 44 (Stambach) · 29 km : km 7 et km 22 (Stambach) · 13 km : km 7 (Schaeferplatz) · aucun sur la marche. Prévoyez votre gobelet : aucun n'est fourni, ni sur le parcours ni à l'arrivée."], [["baton"], "Les bâtons sont autorisés sur le 29 km, le 52 km et la marche nordique. Ils sont interdits sur le 13 km."], [["pps", "certificat", "licence", "medical", "mineur", "etranger", "document", "papier"], "Pour les courses : licence FFA (Athlé Compétition, Entreprise, Running) ou Pass J'aime Courir en cours de validité ; à défaut, une attestation PPS de moins d'un an pour les majeurs, ou le questionnaire de santé pour les mineurs. Les coureurs de nationalité étrangère fournissent un certificat médical en français."], [["materiel", "equipement", "chaussure", "sifflet", "couverture", "veste", "eau", "sac"], "Pas de liste obligatoire, mais du matériel conseillé : chaussures de trail cramponnées, réserve d'eau (1 à 1,5 l sur le 29 et le 52 km, 0,5 l sur le 13 km et la marche), vivres de course, couverture de survie, téléphone chargé, sifflet, coupe-vent, gants, bonnet et gobelet personnel."], [["quel age", "age min", "enfant", "categorie", "naissance", "jeune", "junior"], "Le 13 km est ouvert à partir des juniors (né(e)s jusqu'en 2009). Le 29 km et le 52 km sont ouverts à partir des espoirs (né(e)s jusqu'en 2007)."], [["douche", "vestiaire", "consigne", "massage", "buvette", "restauration", "repas"], "Vestiaires, consigne, douches, massages, buvette et restauration sont au complexe sportif Adrien Zeller, le gymnase en face du stade."], [["parking", "garer", "stationn", "voiture"], "L'organisation publie une carte pratique avec les parkings gratuits de Saverne pour les participants, ceux des supporters et les points de ravitaillement. Le lien est sur la page Infos pratiques."], [["heberg", "hotel", "dormir", "camping", "logement"], "Pour l'hébergement, l'organisation renvoie vers l'Office de Tourisme de Saverne : tourisme-saverne.fr."], [["secour", "securite", "abandon", "medecin"], "Les secours sont assurés par la Protection Civile, sur les parcours et au poste de secours principal à l'arrivée. En cas d'abandon, rejoignez le ravitaillement le plus proche et remettez votre dossard au chef de poste."], [["resultat", "classement", "chrono", "podium", "recompense", "lot"], "Le chronométrage est assuré par Sporkrono, avec les classements en direct sur sporkrono.fr. Des lots récompensent les trois premiers au scratch de chaque course et les premiers de chaque catégorie d'âge FFA."], [["briefing", "balis"], "Le briefing a lieu sur la ligne de départ, 10 minutes avant chaque épreuve. Le balisage y est expliqué : plâtre au sol, cônes, panneaux, peinture éphémère biodégradable ou rubalise."], [["quand", "date", "2027", "quel jour", "prochaine", "edition"], "La 8e édition du Trail du Haut-Barr a lieu le dimanche 7 mars 2027 à Saverne. Départs : 52 km à 7 h 00, 29 km à 9 h 00, marche nordique à 9 h 15, 13 km à 10 h 30."], [["heure", "horaire", "depart", "programme"], "Dimanche 7 mars 2027 : dossards dès 6 h 00 · 52 km à 7 h 00 · 29 km à 9 h 00 · marche nordique à 9 h 15 · 13 km à 10 h 30 · dernières arrivées à 16 h 00."], [["marche", "nordique"], "La marche nordique est la nouveauté 2027 : environ 7 km et 250 m de dénivelé, départ à 9 h 15, 10 €, 100 places. Elle n'est pas chronométrée et se fait sans ravitaillement. Il reste des places au 21 décembre 2026."], [["52", "long", "ultra", "grande"], "Le 52 km : 2 100 m de dénivelé positif, départ à 7 h 00, 42 €. Trois ravitaillements (km 22, 36 et 44), barrières au km 22 à 10 h 30 et au km 44 à 14 h 30. Né(e)s jusqu'en 2007. Il reste des places au 21 décembre 2026."], [["29"], "Le 29 km : 1 200 m de dénivelé positif, départ à 9 h 00, 26 €. Deux ravitaillements (km 7 et km 22), barrière au km 22 à 13 h 00. Né(e)s jusqu'en 2007. Complet au 21 décembre 2026, liste d'attente ouverte."], [["13", "sprint", "petit", "decouv"], "Le 13 km : 13,5 km et 450 m de dénivelé positif, départ à 10 h 30, 16 €. Un ravitaillement au km 7 (Schaeferplatz). Né(e)s jusqu'en 2009. Bâtons interdits. Complet au 21 décembre 2026, liste d'attente ouverte."], [["parcours", "trace", "gpx", "denivele", "passe", "chateau", "brotsch", "geroldseck", "ochsenstein", "greifenstein"], "Les parcours partent du stade du Haut-Barr et montent d'abord à la tour du Brotsch. Tous reviennent par les ruines des Géroldseck, la tour du télégraphe Chappe et le château du Haut-Barr. Le 29 km et le 52 km passent aussi par le Geissfels et le château d'Ochsenstein. Cartes et profils sur la page Les courses."], [["course", "distance", "format", "epreuve", "km", "trail"], "Trois courses et une marche : 52 km (2 100 m D+), 29 km (1 200 m D+), 13 km (450 m D+) et une marche nordique de 7 km (250 m D+), non chronométrée."], [["c'est ou", "ou est", "ou se", "ou a lieu", "lieu", "adresse", "saverne", "stade", "venir", "acces"], "Départ et arrivée à Saverne (67700), au stade du Haut-Barr, rue Jean de Manderscheid."], [["club", "trailers", "rose", "adher", "association", "benevol", "organis"], "Le trail est organisé par Les Trailers de la Rose, association de Saverne fondée en 2014 et affiliée à la FFA, avec la Ville de Saverne comme co-organisatrice. L'organisation est 100 % bénévole. Adhésion au club sur HelloAsso."], [["contact", "mail", "joindre", "ecrire", "telephone", "appeler"], "Vous pouvez écrire à l'organisation : trailers.rose@gmail.com. Le trail est aussi sur Facebook et Instagram."], [["bonjour", "salut", "hello", "coucou"], "Bonjour ! Posez-moi votre question sur le Trail du Haut-Barr."]];
+ const Q=[["📅 Date", "C'est quand ?"], ["🏃 Les formats", "Quelles sont les courses ?"], ["📝 Places", "Reste-t-il des places ?"], ["🎽 Dossards", "Où retirer mon dossard ?"], ["⏱️ Barrières", "Quelles sont les barrières horaires ?"], ["💶 Tarifs", "Quels sont les tarifs ?"], ["🎒 Matériel", "Quel matériel prévoir ?"], ["🥾 Marche", "Et la marche nordique ?"]];
+ const $=id=>document.getElementById(id),box=$('chat'),msgs=$('msgs'),btn=$('chatB'),tz=$('tz');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const el=(c,t)=>{const d=document.createElement('div');d.className=c;if(t)d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+ const add=(t,c)=>el('msg '+c,t.replace(/(\d) (h|km|m|€)/g,'$1\u00a0$2').replace(/h (\d\d)/g,'h\u00a0$1'));
+ const reply=q=>{const n=norm(q);const r=R.find(x=>x[0].some(k=>n.includes(k)));return r?r[1]:"Je n'ai pas cette information. Sur le site en ligne, je transmets la question à l'organisation. En attendant, vous pouvez écrire à trailers.rose@gmail.com."};
+ const ask=q=>{q=q.trim();if(!q)return;add(q,'u');
+  if(still){add(reply(q),'a');return}
+  const t=el('msg a typing');t.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{t.remove();add(reply(q),'a')},700)};
+ const hello=()=>{msgs.innerHTML='';el('day',"Aujourd'hui");const m=el('msg a');
+  m.innerHTML="<p>Bonjour ! 👋 Je suis l'assistant du <strong>Trail du Haut-Barr</strong>.</p><p>Formats, places restantes, dossards, barrières horaires, matériel… posez-moi votre question !</p>";
+  $('chips').innerHTML='';Q.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.addEventListener('click',()=>ask(q[1]));$('chips').appendChild(b)})};
+ let started=false;
+ const open=on=>{box.classList.toggle('on',on);btn.classList.toggle('on',on);btn.setAttribute('aria-expanded',on);
+  btn.setAttribute('aria-label',on?"Fermer l'assistant":"Ouvrir l'assistant");tz.classList.remove('on');
+  if(on&&!started){started=true;hello()}
+  if(on)$('chatI').focus()};
+ btn.addEventListener('click',()=>open(!box.classList.contains('on')));
+ $('chatX').addEventListener('click',()=>{open(false);btn.focus()});
+ $('chatR').addEventListener('click',()=>{hello();$('chatI').focus()});
+ tz.addEventListener('click',()=>open(true));
+ $('tzX').addEventListener('click',e=>{e.stopPropagation();tz.classList.remove('on')});
+ setTimeout(()=>{if(!started)tz.classList.add('on')},2500);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){open(false);btn.focus()}});
+ $('chatF').addEventListener('submit',e=>{e.preventDefault();const i=$('chatI');ask(i.value);i.value=''});
+}
+</script>
+</body>
+</html>
