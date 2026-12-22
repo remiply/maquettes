@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thure by Night · Running Cousolre : maquette de site par EventLyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--foret:#1D3A2B;--bocage:#2E5E44;--pre:#86A871;--creme:#F4F0E4;--papier:#FBF9F3;--encre:#1A241E;--gris:#5C6A60;--jac:#5458A6;--flamme:#F0892B;--nuit:#0D1411;--nuit2:#16201B;--trait:rgba(26,36,30,.14);--f:'Work Sans',system-ui,sans-serif;--ft:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font:17.5px/1.6 var(--f)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--ft);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+.w{max-width:1160px;margin:0 auto;padding:0 32px}
+.maq{background:var(--encre);color:var(--creme);font-size:13px;padding:7px 16px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.maq a{color:#C9DDB9}
+/* en-tête */
+.top{position:sticky;top:0;z-index:15;background:rgba(251,249,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+.top .w{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:11px;line-height:1}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font:600 22px/1 var(--ft);color:var(--foret)}
+.logo small{display:block;font:500 11.5px/1 var(--f);color:var(--gris);letter-spacing:.09em;text-transform:uppercase;margin-top:5px}
+.nav{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:2px}
+.nav a{display:block;text-decoration:none;font:500 15.5px/1 var(--f);padding:11px 13px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--creme)}
+.nav a[aria-current=page]{background:var(--foret);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:8px;background:var(--foret);color:#fff;text-decoration:none;font:600 16.5px/1 var(--f);border:0;transition:background .15s}
+.btn:hover{background:var(--bocage)}
+.btn.c{background:var(--creme);color:var(--foret)}
+.btn.c:hover{background:#fff}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.l:hover{background:rgba(127,127,127,.14)}
+.btn.f{background:var(--flamme);color:var(--nuit)}
+.btn.f:hover{background:#FFA245}
+.kick{font:600 13.5px/1.3 var(--f);letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;color:var(--bocage)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+/* héros en deux volets : texte sur vert, photo à droite */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--foret);color:var(--creme)}
+.hero .tx{padding:76px 56px 68px max(32px,calc((100vw - 1160px)/2 + 32px));display:flex;flex-direction:column;justify-content:center}
+.hero .kick{color:#B9D3A6}
+.hero h1{font-size:clamp(46px,5.6vw,84px)}
+.hero h1 em{font-style:italic;font-weight:500;color:#C9DDB9}
+.hero .lead{font-size:19.5px;max-width:29em;margin:22px 0 28px;color:#E3E8DA}
+.hero .ph{position:relative;min-height:560px;background:#16261D center/cover no-repeat}
+.hero .ph span{position:absolute;left:16px;bottom:14px;font-size:13px;background:rgba(13,20,17,.72);color:#fff;padding:5px 10px;border-radius:6px}
+.hero.n{background:var(--nuit);color:#F1EDE2}
+.hero.n .kick{color:var(--flamme)}
+.hero.n h1 em{color:var(--flamme)}
+.count{margin-top:34px;padding-top:24px;border-top:1px solid rgba(244,240,228,.22);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.count p{margin:0;font:500 14px/1.4 var(--f);color:#C9DDB9;max-width:12em}
+.count div{display:flex;gap:22px}
+.count span{font:500 12.5px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:#C9DDB9}
+.count b{display:block;font:600 44px/1 var(--ft);color:#fff;letter-spacing:0}
+/* sections */
+.sec{padding:88px 0}
+.sec.cr{background:var(--creme)}
+.sec.vt{background:var(--foret);color:var(--creme)}
+.sec.nt{background:var(--nuit);color:#F1EDE2}
+.sh{max-width:44em;margin-bottom:40px}
+.sh h2{font-size:clamp(34px,4.2vw,54px)}
+.sh p{margin:14px 0 0;color:var(--gris);font-size:18.5px}
+.vt .sh p,.nt .sh p{color:#C7D2C4}
+.vt .kick{color:#B9D3A6}.nt .kick{color:var(--flamme)}
+/* accueil : les deux rendez-vous */
+.rdv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.rv{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:#fff;box-shadow:0 0 0 1px var(--trait);transition:transform .15s,box-shadow .15s}
+.rv:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--trait),0 14px 30px rgba(26,36,30,.12)}
+.rv img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rv .b{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.rv .sa{font:600 13px/1 var(--f);letter-spacing:.13em;text-transform:uppercase;color:var(--bocage)}
+.rv h3{font-size:34px;margin:12px 0 6px}
+.rv .dt{font:600 19px/1.3 var(--f);margin:0 0 12px}
+.rv p{margin:0 0 18px;color:var(--gris)}
+.rv .km{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.rv .km li{font:600 15px/1 var(--f);padding:8px 11px;border-radius:6px;background:var(--creme)}
+.rv .go{margin-top:auto;font-weight:600;color:var(--bocage)}
+.rv.n{background:var(--nuit);color:#F1EDE2;box-shadow:none}
+.rv.n .sa,.rv.n .go{color:var(--flamme)}
+.rv.n p{color:#B9C4B8}
+.rv.n .km li{background:var(--nuit2)}
+/* chiffres */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(244,240,228,.2);border-radius:12px;overflow:hidden}
+.nums div{background:var(--foret);padding:26px 24px}
+.nums b{display:block;font:600 54px/1 var(--ft);color:#fff}
+.nums span{display:block;margin-top:8px;color:#C7D2C4;font-size:16px;line-height:1.4}
+/* histogramme des arrivants */
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hist{background:#fff;border-radius:14px;padding:28px 28px 22px;box-shadow:0 0 0 1px var(--trait)}
+.hist h3{font-size:25px}
+.hist>p{margin:6px 0 0;color:var(--gris);font-size:15.5px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:210px;margin-top:22px;padding:0;list-style:none}
+.bars li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:500 14px/1 var(--f);color:var(--gris)}
+.bars i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--pre);margin:7px 0 9px}
+.bars li:last-child i{background:var(--bocage)}
+.bars b{font:600 19px/1 var(--f);color:var(--encre)}
+.hist.n .bars i{background:#C9A27A}.hist.n .bars li:last-child i{background:var(--flamme)}
+/* bloc image + texte */
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.duo.r{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.duo figure{margin:0}
+.duo figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.duo figcaption{font-size:14px;color:var(--gris);margin-top:9px}
+.nt .duo figcaption{color:#9FAA9F}
+.duo h2{font-size:clamp(32px,3.9vw,50px);margin-bottom:16px}
+.duo p{margin:0 0 14px}
+.tick{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:11px}
+.tick li{padding-left:28px;position:relative}
+.tick li::before{content:"";position:absolute;left:2px;top:.52em;width:13px;height:7px;border-left:2.5px solid var(--bocage);border-bottom:2.5px solid var(--bocage);transform:rotate(-45deg)}
+.nt .tick li::before{border-color:var(--flamme)}
+/* en-tête de page intérieure */
+.pg{background:var(--creme);border-bottom:1px solid var(--trait)}
+.pg .w{padding-top:64px;padding-bottom:54px}
+.pg h1{font-size:clamp(42px,5.6vw,74px)}
+.pg p{margin:16px 0 0;max-width:36em;font-size:19.5px;color:var(--gris)}
+/* courses : lignes de départ */
+.dep{list-style:none;margin:0;padding:0;border-top:2px solid var(--encre)}
+.dep li{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(0,1.2fr) 96px;gap:8px 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--trait)}
+.dep .h{font:600 30px/1 var(--ft);white-space:nowrap}
+.dep .n b{display:block;font:600 24px/1.15 var(--ft)}
+.dep .n span{color:var(--gris);font-size:15.5px}
+.dep .k{display:flex;align-items:center;gap:12px}
+.dep .k em{font:600 17px/1 var(--f);font-style:normal;white-space:nowrap;min-width:6.6em}
+.dep .k i{display:block;height:10px;border-radius:5px;background:var(--pre);min-width:8px}
+.dep .p{font:600 19px/1 var(--f);text-align:right;white-space:nowrap}
+.nt .dep{border-top-color:#F1EDE2}
+.nt .dep li{border-bottom-color:rgba(241,237,226,.16)}
+.nt .dep .n span{color:#B9C4B8}
+.nt .dep .k i{background:var(--flamme)}
+.note{font-size:15px;color:var(--gris);margin:18px 0 0}
+.nt .note,.vt .note{color:#B9C4B8}
+/* cartes */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:#fff;border-radius:14px;padding:26px 26px 24px;box-shadow:0 0 0 1px var(--trait)}
+.box h3{font-size:25px;margin-bottom:10px}
+.box p{margin:0 0 10px}
+.box p:last-child{margin-bottom:0}
+.box .gd{font:600 38px/1 var(--ft);color:var(--bocage);margin:0 0 10px}
+.vt .box{background:rgba(244,240,228,.08);box-shadow:none}
+.nt .box{background:var(--nuit2);box-shadow:none}
+.nt .box .gd{color:var(--flamme)}
+.sv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--trait);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--trait)}
+.sv li{background:#fff;padding:16px 18px;font-weight:500}
+.rav{width:100%;border-collapse:collapse}
+.rav th,.rav td{text-align:left;padding:13px 0;border-bottom:1px solid var(--trait)}
+.rav th{font:600 13px/1.2 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.rav td:first-child{font:600 20px/1.2 var(--ft)}
+.bandeau{border-radius:14px;padding:30px 32px;display:flex;align-items:center;gap:18px 32px;flex-wrap:wrap;background:var(--foret);color:var(--creme)}
+.bandeau div{flex:1;min-width:260px}
+.bandeau h3{font-size:28px;margin-bottom:6px}
+.bandeau p{margin:0;color:#C7D2C4}
+.bandeau.n{background:var(--nuit2);color:#F1EDE2;box-shadow:inset 0 0 0 1px rgba(240,137,43,.5)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pair img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+.carte{background:var(--foret);color:var(--creme);border-radius:16px;padding:36px 34px}
+.carte .kick{color:#B9D3A6}
+.carte h2{font-size:clamp(30px,3.6vw,44px)}
+.carte p{margin:14px 0 0;color:#DCE3D5}
+.carte .btn{margin-top:24px}
+.qr{display:grid;gap:12px}
+.qr a{display:block;text-decoration:none;background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 0 0 1px var(--trait);transition:background .15s}
+.qr a:hover{background:var(--creme)}
+.qr b{display:block;font:600 18px/1.3 var(--f)}
+.qr span{color:var(--gris);font-size:15.5px}
+/* pied */
+footer{background:var(--encre);color:#D9DED4;padding:60px 0 110px;font-size:15.5px}
+footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+footer h3{font:600 13px/1 var(--f);letter-spacing:.13em;text-transform:uppercase;color:#B9D3A6;margin:0 0 14px}
+footer p{margin:0 0 8px}
+footer .small{font-size:13.5px;color:#A9B3A8;line-height:1.55}
+@media(max-width:1020px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .tx{padding:56px 32px 52px}
+ .hero .ph{min-height:0;aspect-ratio:16/10;order:-1}
+ .hero.n .ph{aspect-ratio:1046/880;background-position:center top!important}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .duo,.duo.r,.ct{grid-template-columns:minmax(0,1fr);gap:32px}
+ .duo figure{max-width:560px}
+ .g3{grid-template-columns:minmax(0,1fr)}
+ .nav a{padding:10px 9px;font-size:15px}
+}
+@media(max-width:860px){
+ .top .w{flex-wrap:wrap;gap:8px 16px;min-height:0;padding-top:12px;padding-bottom:10px}
+ .nav{margin:0 -18px;padding:0 18px;width:calc(100% + 36px);overflow-x:auto;scrollbar-width:none;gap:4px}
+ .nav::-webkit-scrollbar{display:none}
+}
+@media(max-width:760px){
+ body{font-size:17px}
+ .w{padding:0 18px}
+ .hero .tx{padding:40px 18px 44px}
+ .hero .lead{font-size:18px}
+ .acts .btn{flex:1;min-width:190px}
+ .count b{font-size:36px}
+ .sec{padding:58px 0}
+ .sh{margin-bottom:28px}
+ .rdv,.gr,.g2,.pair{grid-template-columns:minmax(0,1fr)}
+ .rv h3{font-size:29px}
+ .rv .b{padding:22px 20px 24px}
+ .nums b{font-size:42px}
+ .nums div{padding:20px 16px}
+ .bars{gap:8px;height:180px}
+ .hist{padding:22px 18px 18px}
+ .pg .w{padding-top:44px;padding-bottom:38px}
+ .pg p{font-size:18px}
+ .dep li{grid-template-columns:84px minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
+ .dep .h{font-size:21px}
+ .dep .k em{min-width:0}
+ .rav th,.rav td{padding-right:12px}
+ .dep .n b{font-size:21px}
+ .dep .k{grid-column:2/4;grid-row:2}
+ .dep .p{grid-column:3;grid-row:1}
+ .sv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trio img:last-child{display:none}
+ .bandeau{padding:24px 20px}
+ .carte{padding:28px 22px}
+ footer .w{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* assistant (démo) : même présentation que l'assistant EventLyx du Challenge du Montcalm */
+.cb{position:fixed;right:max(2vw,16px);bottom:24px;z-index:28;width:64px;height:64px;border:0;border-radius:50%;background:#2E5E44;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(46,94,68,.45);transition:transform .15s}
+.cb:hover{transform:scale(1.06)}
+.cb svg{width:30px;height:30px;grid-area:1/1}
+.cb .ix{display:none}.cb.on .ic{display:none}.cb.on .ix{display:block}
+.tz{position:fixed;right:max(2vw,16px);bottom:100px;z-index:27;width:264px;background:#fff;color:#1A241E;border-radius:14px 14px 4px 14px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:12px 34px 12px 14px;font:14.5px/1.35 'Work Sans',system-ui,sans-serif;cursor:pointer;display:none}
+.tz.on{display:block}
+.tz b{display:block;font-weight:800}
+.tz span{opacity:.72;font-size:13.5px}
+.tz button{position:absolute;top:2px;right:2px;width:32px;height:32px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:inherit;opacity:.6;border-radius:50%}
+.tz button:hover{opacity:1}
+.cw{position:fixed;right:max(2vw,16px);bottom:100px;z-index:28;width:min(390px,calc(100vw - 32px));height:min(640px,calc(100vh - 153px));background:#F6F3EA;color:#1A241E;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:'Work Sans',system-ui,sans-serif}
+.cw.on{display:flex}
+.cw header{position:relative;flex:none;background:linear-gradient(135deg,#4A8363,#2E5E44 55%,#1D3A2B);color:#fff;padding:16px 16px 30px;display:flex;align-items:center;gap:12px;clip-path:polygon(0 0,100% 0,100% 82%,95% 92%,90% 84%,84% 96%,78% 86%,71% 95%,64% 83%,57% 94%,50% 85%,43% 97%,36% 86%,29% 94%,22% 84%,15% 96%,8% 87%,0 95%)}
+.cw header div{flex:1}
+.cw header small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.9}
+.cw header b{display:block;font-size:20px;font-weight:800;font-style:italic;line-height:1.1}
+.cw header em{font-style:normal;font-size:13px;display:flex;align-items:center;gap:6px;margin-top:3px}
+.cw header em::before{content:"";width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cw header button{appearance:none;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cw header button:hover{background:rgba(255,255,255,.34)}
+.cw header button svg{width:18px;height:18px}
+.cw .av{width:46px;height:46px;border-radius:50%;border:2px solid #fff;flex:none;display:grid;place-items:center;background:#fff;color:#2E5E44;font-weight:900;font-size:15px;letter-spacing:-.02em}
+.msgs{flex:1;overflow-y:auto;padding:4px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.day{align-self:center;font-size:12.5px;opacity:.6;margin:4px 0 6px}
+.msg{max-width:82%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.42}
+.msg.a{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.06);margin-left:34px;position:relative}
+.msg.a::before{content:"RC";position:absolute;left:-34px;bottom:0;width:26px;height:26px;border-radius:50%;background:#2E5E44;color:#fff;font:900 10px/26px 'Work Sans',system-ui,sans-serif;text-align:center}
+.msg.a strong{color:#2E5E44;font-weight:800}
+.msg.a p{margin:0}.msg.a p+p{margin-top:.8em}
+.msg.a a{color:#2E5E44}
+.msg.u{background:#2E5E44;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:flex;gap:5px;align-items:center;min-height:42px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#2E5E44;opacity:.35;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{opacity:1;transform:translateY(-3px)}}
+.chips{flex:none;display:flex;gap:8px;padding:4px 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{appearance:none;flex:none;border:1px solid rgba(46,94,68,.35);background:#fff;color:#2E5E44;font:700 13.5px/1.2 'Work Sans',system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chips button:hover{background:#2E5E44;color:#fff}
+.cw form{flex:none;display:flex;align-items:center;gap:6px;margin:0 12px;padding:5px 5px 5px 16px;background:#fff;border:2px solid #2E5E44;border-radius:999px}
+.cw input{flex:1;min-width:0;min-height:40px;border:0;outline:0;background:none;font:16px 'Work Sans',system-ui,sans-serif;color:#1A241E}
+.cw form:focus-within{box-shadow:0 0 0 3px rgba(46,94,68,.25)}
+.cw form button{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#2E5E44;color:#fff;cursor:pointer;display:grid;place-items:center}
+.cw form button svg{width:18px;height:18px}
+.cw .note{flex:none;margin:0;padding:8px 16px 12px;text-align:center;font-size:11.5px;line-height:1.4;opacity:.7}
+@media(max-width:760px){.cw{left:8px;right:8px;top:68px;bottom:24px;width:auto;height:auto}.cb.on{display:none}.tz{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+</style></head><body>
+
+<div class="maq"><span>Maquette de site réalisée par EventLyx pour Running Cousolre. Ce n'est pas un site officiel.</span><a href="https://www.facebook.com/Trail-de-la-Vall%C3%A9e-de-la-Thure-417815559061925/">Page Facebook du club</a></div>
+
+<header class="top"><div class="w">
+ <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1D3A2B"/><path d="M5 27c5-9 8-9 12-3s6 5 9-1 5-6 9 2" fill="none" stroke="#C9DDB9" stroke-width="3" stroke-linecap="round"/><path d="M5 33h30" stroke="#86A871" stroke-width="3" stroke-linecap="round"/></svg><span><b>Running Cousolre</b><small>Vallée de la Thure · Avesnois</small></span></a>
+ <ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="trail-de-la-thure.html">Trail de la Thure</a></li><li><a href="thure-by-night.html" aria-current="page">Thure by Night</a></li><li><a href="infos.html">Infos pratiques</a></li><li><a href="club.html">Le club</a></li><li><a href="contact.html">Contact</a></li></ul>
+</div></header>
+
+<section class="hero n">
+ <div class="tx">
+  <p class="kick">Début novembre · Cousolre</p>
+  <h1>Thure <em>by Night</em></h1>
+  <p class="lead">12,5 ou 16 km en pleine nuit, à la frontale : montées raides, descentes techniques, forêt et anciennes carrières de Cousolre. Et une soupe maison à l'arrivée.</p>
+  <div class="acts"><a class="btn f" href="#formats">Voir les formats</a><a class="btn l" href="contact.html">Poser une question</a></div>
+ </div>
+ <div class="ph" style="background-image:url(arche.jpg);background-position:center 40%" role="img" aria-label="Les coureurs sous l'arche lumineuse By Night, la ligne de départ bordée de flambeaux"><span>Le départ, sous l'arche</span></div>
+</section>
+
+<section class="sec nt" style="padding-bottom:0"><div class="w">
+ <div class="bandeau n"><div><h3>Édition 2027 : date bientôt annoncée</h3><p>La course a lieu début novembre. La dernière édition s'est courue le 7 novembre 2026.</p></div><a class="btn f" href="https://www.facebook.com/Trail-de-la-Vall%C3%A9e-de-la-Thure-417815559061925/">Suivre l'annonce sur Facebook</a></div>
+</div></section>
+
+<section class="sec nt" id="formats"><div class="w">
+ <div class="sh"><p class="kick">Les formats</p><h2>Deux trails et une rando, à la nuit tombée</h2><p>Les formats et les horaires ci-dessous sont ceux de la fiche de la course. Ils seront confirmés avec la date 2027.</p></div>
+ <ul class="dep"><li><span class="h">18 h 00</span><span class="n"><b>Rando</b><span>8 ou 12 km au choix, à la marche</span></span><span class="k"><em>8 ou 12 km</em><i style="width:46%"></i></span><span class="p"></span></li><li><span class="h">18 h 30</span><span class="n"><b>Le grand Trail</b><span>+360 m de dénivelé</span></span><span class="k"><em>16 km</em><i style="width:62%"></i></span><span class="p"></span></li><li><span class="h">18 h 30</span><span class="n"><b>Le petit Trail</b><span>+311 m de dénivelé</span></span><span class="k"><em>12,5 km</em><i style="width:48%"></i></span><span class="p"></span></li></ul>
+</div></section>
+
+<section class="sec nt" style="padding-top:0"><div class="w">
+ <div class="duo">
+  <figure><img src="feuilles.jpg" alt="Un coureur, frontale allumée, monte un chemin couvert de feuilles d'automne" width="1000" height="667" style="aspect-ratio:4/3"><figcaption>Dans les bois de Cousolre, de nuit.</figcaption></figure>
+  <div>
+   <p class="kick">Sur place</p>
+   <h2>Du costaud, puis du réconfort</h2>
+   <ul class="tick"><li>Un parcours technique : des montées qui brûlent les cuisses, des descentes qui testent l'équilibre.</li><li>Des passages en forêt et aux abords des anciennes carrières de Cousolre.</li><li>Une soupe maison et des ravitaillements sucrés et salés à l'arrivée.</li><li>Pas de gobelets jetables : apportez votre éco-cup et votre lampe frontale.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec cr"><div class="w">
+ <div class="gr">
+  <div class="hist n"><h3>Arrivants de la Thure by Night</h3><p>De 116 arrivants en 2022 à 278 le 7 novembre 2026.</p><ul class="bars"><li><b>116</b><i style="height:31%"></i>2022</li><li><b>207</b><i style="height:56%"></i>2023</li><li><b>176</b><i style="height:47%"></i>2024</li><li><b>290</b><i style="height:78%"></i>2025</li><li><b>278</b><i style="height:75%"></i>2026</li></ul></div>
+  <div class="box"><h3>Et au printemps ?</h3><p>La version de jour, c'est le Trail de la Vallée de la Thure : quatre distances, de 12,5 à 42 km, le dimanche 11 avril 2027.</p><p><a class="btn" href="trail-de-la-thure.html" style="margin-top:8px">Voir le trail du 11 avril</a></p></div>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div><h3>Running Cousolre</h3><p>Cousolre (Nord), en Avesnois</p><p>Trail de la Vallée de la Thure · Thure by Night</p><p><a href="https://www.facebook.com/Trail-de-la-Vall%C3%A9e-de-la-Thure-417815559061925/">Page Facebook du club</a></p></div>
+ <div><h3>Liens utiles</h3><p><a href="https://fr.milesrepublic.com/event/trail-de-la-vallee-de-la-thure-993">Inscriptions au trail du 11 avril 2027</a></p><p><a href="https://fr.milesrepublic.com/event/trail-de-la-vallee-de-la-thure-by-night-9319">Fiche de la Thure by Night</a></p><p>Chronométrage : Chronolap</p></div>
+ <div><h3>À propos de cette page</h3><p class="small">Maquette proposée par EventLyx. Informations relevées le 21 décembre 2026 sur les fiches Miles Republic des deux courses.</p>
+ <p class="small">Photos : Running Cousolre, publiées sur ces fiches.</p></div>
+</div></footer>
+
+<div class="tz" id="tz"><b>Une question sur nos courses ?</b><span>Réponse en quelques secondes</span><button type="button" id="tzX" aria-label="Masquer ce message">×</button></div>
+<button class="cb" id="chatB" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ouvrir l'assistant">
+ <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5-.2 1.2-.8 2.4-1.7 3.4 2 0 3.8-.7 5.2-1.8.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3zM7.5 13a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+ <svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<section class="cw" id="chat" role="dialog" aria-label="Assistant">
+ <header>
+  <div class="av" aria-hidden="true">RC</div>
+  <div><small>Cousolre · Avesnois</small><b>Running Cousolre</b><em>Assistant de démonstration</em></div>
+  <button type="button" id="chatR" aria-label="Recommencer la conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7"/><path d="M4 4v4h4"/></svg></button>
+  <button type="button" id="chatX" aria-label="Réduire l'assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ </header>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form id="chatF"><input id="chatI" type="text" autocomplete="off" placeholder="Posez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5l19-8.5L3 3.5v6.5l12 2-12 2z"/></svg></button></form>
+ <p class="note">Démonstration EventLyx : réponses tirées des informations de cette page.</p>
+</section>
+<script>
+{
+ const R=[[["tarif", "prix", "cout", "€", "euro", "payer", "combien ca"], "Tarifs du Trail de la Vallée de la Thure 2027 : 42 km : 42 € · 30 km : 30 € · 16 km : 16 € · 12,5 km : 12 € · randonnée : 5 € · courses enfants : gratuites. Les tarifs de la Thure by Night ne sont pas encore publiés."], [["nuit", "night", "nocturne", "novembre", "frontale", "lampe", "soupe"], "La Thure by Night se court début novembre, de nuit, à la frontale : un petit trail de 12,5 km (+311 m), un grand trail de 16 km (+360 m) et une rando de 8 ou 12 km. Soupe maison à l'arrivée. La date 2027 sera bientôt annoncée ; la dernière édition a eu lieu le 7 novembre 2026."], [["inscri", "engag", "miles", "place"], "Les inscriptions au Trail de la Vallée de la Thure se font en ligne sur Miles Republic. Elles sont ouvertes depuis le 1er décembre 2026 et ferment le dimanche 11 avril 2027 à 8 h 00. Celles de la Thure by Night ouvriront quand la date sera annoncée."], [["retrait", "dossard", "identite", "epingle"], "Retrait des dossards le dimanche 11 avril 2027, à partir de 7 h 00 et jusqu'à 15 minutes avant chaque départ, au complexe sportif de Cousolre. Pièce d'identité obligatoire, pour votre dossard comme pour celui d'un proche. Les épingles ne sont pas fournies."], [["ravit", "manger", "boire", "eco-cup", "ecocup", "gobelet"], "Ravitaillements : 42 km, deux sur le parcours et un à l'arrivée ; 30 km, un sur le parcours et un à l'arrivée ; 16 km et 12,5 km, un à l'arrivée. Pensez à apporter votre éco-cup : pas de gobelets jetables."], [["materiel", "equipement", "obligatoire", "sac"], "Aucun matériel n'est obligatoire sur le Trail de la Vallée de la Thure. Apportez simplement votre éco-cup pour les ravitaillements. Sur la Thure by Night, la lampe frontale est indispensable."], [["enfant", "jeune", "kid", "mini", "gratuit"], "Deux courses enfants gratuites, à 12 h 00 : la Mini Aventure de la Thure, 350 m, pour les enfants nés de 2018 à 2022, et les Jeunes coureurs de la Thure, 800 m, pour ceux nés de 2015 à 2017."], [["rando", "marche"], "Une randonnée de 8 ou 12 km au choix part à 10 h 30 le dimanche 11 avril 2027 (5 €). La Thure by Night propose aussi une rando de 8 ou 12 km, départ à 18 h 00."], [["quel age", "age min", "mineur", " ans"], "Âges minimums du Trail de la Vallée de la Thure : 20 ans pour le 42 km et le 30 km, 18 ans pour le 16 km, 16 ans pour le 12,5 km."], [["parking", "garer", "douche", "vestiaire", "consigne", "toilette", "medaille", "lot"], "Sur place : parking réservé aux participants, vestiaires, douches, toilettes et consignes. Chaque coureur reçoit un lot et une médaille à l'arrivée."], [["heure", "horaire", "depart", "programme"], "Dimanche 11 avril 2027 : 42 km et 30 km à 8 h 30, 16 km à 10 h 00, 12,5 km et randonnée à 10 h 30, courses enfants à 12 h 00. Départs et arrivées au complexe sportif de Cousolre."], [["quand", "date", "2027", "quel jour", "prochaine", "edition", "avril"], "Le Trail de la Vallée de la Thure a lieu le dimanche 11 avril 2027 à Cousolre. La Thure by Night se court début novembre : la date 2027 sera bientôt annoncée."], [["42", "marathon", "endurance"], "La Thure Endurance 42 : 42 km, +851 m, départ à 8 h 30, à partir de 20 ans, 42 €. Deux ravitaillements sur le parcours et un à l'arrivée."], [["30", "legende"], "La Légende de la Thure 30 : 30 km, +551 m, départ à 8 h 30, à partir de 20 ans, 30 €. Un ravitaillement sur le parcours et un à l'arrivée."], [["16", "aventure"], "La Thure Aventure 16 : 16 km, +396 m, départ à 10 h 00, à partir de 18 ans, 16 €. Ravitaillement à l'arrivée."], [["12", "express", "court", "petit"], "La Thure Express 12,5 : 12,5 km, +326 m, départ à 10 h 30, à partir de 16 ans, 12 €. Ravitaillement à l'arrivée."], [["denivele", "parcours", "trace", "balis", "terrain", "difficile"], "Le terrain est vallonné et accidenté, sur des chemins balisés. Dénivelés positifs : 851 m sur le 42 km, 551 m sur le 30 km, 396 m sur le 16 km, 326 m sur le 12,5 km."], [["course", "distance", "format", "epreuve", "km", "trail"], "Le Trail de la Vallée de la Thure propose quatre distances : 12,5 km, 16 km, 30 km et 42 km, plus une randonnée de 8 ou 12 km et deux courses enfants. La Thure by Night propose 12,5 km et 16 km de nuit, et une rando."], [["resultat", "classement", "chrono", "combien de", "participant", "arrivant"], "Le chronométrage est assuré par Chronolap et les résultats sont publiés sur Miles Republic. Le Trail de la Vallée de la Thure a compté 640 arrivants en 2026, la Thure by Night 278 le 7 novembre 2026."], [["c'est ou", "ou est", "ou se", "ou a lieu", "lieu", "ville", "adresse", "cousolre", "venir", "acces", "complexe", "gymnase"], "Les deux courses se déroulent à Cousolre, dans le Nord (Avesnois). Départs et arrivées du Trail de la Vallée de la Thure au complexe sportif de Cousolre."], [["club", "running cousolre", "organisat", "qui"], "Running Cousolre est le club organisateur des deux courses : le Trail de la Vallée de la Thure en avril et la Thure by Night en novembre."], [["contact", "mail", "joindre", "ecrire", "telephone", "appeler", "facebook"], "Vous pouvez écrire au club sur sa page Facebook, Trail de la Vallée de la Thure. Le lien est sur la page Contact."], [["bonjour", "salut", "hello", "coucou"], "Bonjour ! Posez-moi votre question sur les courses de Running Cousolre."]];
+ const Q=[["📅 Dates", "Quelles sont les dates ?"], ["🏃 Distances", "Quelles sont les distances ?"], ["📝 Inscriptions", "Comment s'inscrire ?"], ["🎽 Dossards", "Où retirer mon dossard ?"], ["🌙 By Night", "Et la course de nuit ?"], ["🥤 Ravitos", "Y a-t-il des ravitaillements ?"], ["👧 Enfants", "Y a-t-il des courses enfants ?"]];
+ const $=id=>document.getElementById(id),box=$('chat'),msgs=$('msgs'),btn=$('chatB'),tz=$('tz');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const el=(c,t)=>{const d=document.createElement('div');d.className=c;if(t)d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+ const add=(t,c)=>el('msg '+c,t.replace(/(\d) (h|km|m|€)/g,'$1\u00a0$2').replace(/h (\d\d)/g,'h\u00a0$1'));
+ const reply=q=>{const n=norm(q);const r=R.find(x=>x[0].some(k=>n.includes(k)));return r?r[1]:"Je n'ai pas cette information. Sur le site en ligne, je transmets la question au club. En attendant, vous pouvez écrire à Running Cousolre sur sa page Facebook."};
+ const ask=q=>{q=q.trim();if(!q)return;add(q,'u');
+  if(still){add(reply(q),'a');return}
+  const t=el('msg a typing');t.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{t.remove();add(reply(q),'a')},700)};
+ const hello=()=>{msgs.innerHTML='';el('day',"Aujourd'hui");const m=el('msg a');
+  m.innerHTML="<p>Bonjour ! 👋 Je suis l'assistant de <strong>Running Cousolre</strong>.</p><p>Trail de la Vallée de la Thure, Thure by Night, inscriptions, dossards… posez-moi votre question !</p>";
+  $('chips').innerHTML='';Q.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.addEventListener('click',()=>ask(q[1]));$('chips').appendChild(b)})};
+ let started=false;
+ const open=on=>{box.classList.toggle('on',on);btn.classList.toggle('on',on);btn.setAttribute('aria-expanded',on);
+  btn.setAttribute('aria-label',on?"Fermer l'assistant":"Ouvrir l'assistant");tz.classList.remove('on');
+  if(on&&!started){started=true;hello()}
+  if(on)$('chatI').focus()};
+ btn.addEventListener('click',()=>open(!box.classList.contains('on')));
+ $('chatX').addEventListener('click',()=>{open(false);btn.focus()});
+ $('chatR').addEventListener('click',()=>{hello();$('chatI').focus()});
+ tz.addEventListener('click',()=>open(true));
+ $('tzX').addEventListener('click',e=>{e.stopPropagation();tz.classList.remove('on')});
+ setTimeout(()=>{if(!started)tz.classList.add('on')},2500);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){open(false);btn.focus()}});
+ $('chatF').addEventListener('submit',e=>{e.preventDefault();const i=$('chatI');ask(i.value);i.value=''});
+}
+</script>
+</body></html>
